@@ -1,0 +1,3957 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #262626;
+      --muted: #8e8e8e;
+      --line: #dbdbdb;
+      --soft: #efefef;
+      --blue: #0095f6;
+      --blue-dark: #1877f2;
+      --danger: #ed4956;
+      --story: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --shadow: 0 0 0 1px rgba(0,0,0,0.02);
+      --green: #00d26a;
+      --notification: #ff3040;
+    }
+
+    body.dark {
+      --bg: #000000;
+      --card: #111111;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --line: #2a2a2a;
+      --soft: #1c1c1c;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 60px;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      border: none;
+      outline: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 975px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 975px;
+      height: 54px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: "Grand Hotel", cursive;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-actions button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      position: relative;
+      padding: 8px;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--notification);
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+      z-index: 100;
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .mobile-nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      padding: 8px 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .session-pill {
+      position: fixed;
+      right: 18px;
+      top: 68px;
+      z-index: 60;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: #777;
+      border: 1px solid rgba(219,219,219,0.92);
+      font-size: 11px;
+      backdrop-filter: blur(10px);
+    }
+
+    body.dark .session-pill {
+      background: rgba(17,17,17,0.95);
+      border-color: #2a2a2a;
+      color: #b0b0b0;
+    }
+
+    .stories {
+      margin: 24px 0;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      scrollbar-width: none;
+    }
+
+    .stories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story {
+      min-width: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .story:active {
+      transform: scale(0.95);
+    }
+
+    .story.add-story .story-ring {
+      background: var(--soft);
+      border: 2px dashed var(--muted);
+    }
+
+    .story-ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--story);
+      display: grid;
+      place-items: center;
+    }
+
+    .story-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--card);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .story-name {
+      max-width: 72px;
+      font-size: 12px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .composer {
+      padding: 16px;
+    }
+
+    .composer-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--story);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar.lg {
+      width: 56px;
+      height: 56px;
+      font-size: 20px;
+    }
+
+    .username {
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .composer-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: #fafafa;
+      color: #262626;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    body.dark .input, body.dark .textarea {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .composer-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 4px;
+    }
+
+    .tab {
+      border: none;
+      background: none;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 12px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tab.active {
+      color: var(--text);
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--text);
+    }
+
+    .feed-status {
+      padding: 12px 4px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .post {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .post-head {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-more {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .post-image-container {
+      position: relative;
+      width: 100%;
+      background: var(--soft);
+    }
+
+    .post-image {
+      width: 100%;
+      display: block;
+      max-height: 720px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .double-tap-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 100px;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      text-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .double-tap-heart.animate {
+      animation: heartPop 0.8s ease;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+
+    .post-actions {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .post-actions-left {
+      display: flex;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 23px;
+      cursor: pointer;
+      transition: transform 0.1s;
+      padding: 4px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .icon-btn.liked {
+      color: var(--danger);
+    }
+
+    .post-body {
+      padding: 0 16px 14px;
+    }
+
+    .post-likes {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .post-caption {
+      font-size: 14px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .post-time {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hashtag {
+      color: #00376b;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    body.dark .hashtag {
+      color: #7fc8ff;
+    }
+
+    .comments {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment {
+      font-size: 14px;
+      word-break: break-word;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .comment-content {
+      flex: 1;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .comment-like {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .comment-like.liked {
+      color: var(--danger);
+    }
+
+    .comment-delete {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .comment:hover .comment-delete {
+      opacity: 1;
+    }
+
+    .view-all-comments {
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-top: 1px solid var(--soft);
+      padding-top: 12px;
+    }
+
+    .comment-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .comment-send {
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .sidebar-title {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .account-card {
+      padding: 16px;
+    }
+
+    .account-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .account-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .account-bio {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .account-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .account-stat {
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .account-stat:hover {
+      background: var(--soft);
+    }
+
+    .account-stat strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .account-stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tag-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      border: none;
+      background: var(--soft);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      background: var(--line);
+    }
+
+    .suggestion-list {
+      display: grid;
+      gap: 4px;
+      padding: 8px 0;
+    }
+
+    .suggestion {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .suggestion-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .follow-link {
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.hidden {
+      display: none !important;
+    }
+
+    .modal-card {
+      width: min(100%, 720px);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: var(--soft);
+    }
+
+    .search-box {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-results, .profile-grid, .explore-grid {
+      padding: 12px 20px 20px;
+    }
+
+    .search-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      cursor: pointer;
+      border-bottom: 1px solid var(--soft);
+      transition: background 0.2s;
+    }
+
+    .search-item:hover {
+      background: var(--soft);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .search-history {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .history-chip {
+      background: var(--soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-top {
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 18px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .profile-grid, .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 6px;
+    }
+
+    .profile-grid img, .explore-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      cursor: pointer;
+      background: var(--soft);
+      border-radius: 6px;
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 350px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 40px 40px 24px;
+      text-align: center;
+    }
+
+    .login-logo {
+      font-family: "Grand Hotel", cursive;
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .login-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 11px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .login-submit {
+      margin-top: 4px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .login-links {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .login-links button {
+      background: none;
+      border: none;
+      color: var(--blue);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .divider span {
+      padding: 0 16px;
+    }
+
+    .demo-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--soft);
+      text-align: left;
+    }
+
+    .demo-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .demo-users {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-user {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .demo-user:hover {
+      background: var(--soft);
+    }
+
+    .forgot-password {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .forgot-password a {
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .dm-container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: 600px;
+    }
+
+    .dm-sidebar {
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+    }
+
+    .dm-user {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--soft);
+      transition: background 0.2s;
+    }
+
+    .dm-user:hover, .dm-user.active {
+      background: var(--soft);
+    }
+
+    .dm-user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dm-user-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .dm-user-preview {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dm-unread {
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .dm-chat {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .dm-chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dm-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dm-message {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .dm-message.sent {
+      align-self: flex-end;
+      background: var(--blue);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .dm-message.received {
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .dm-input-area {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .dm-input {
+      flex: 1;
+      background: var(--soft);
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .notification-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--soft);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .notification-item:hover {
+      background: var(--soft);
+    }
+
+    .notification-item.unread {
+      background: rgba(0,149,246,0.05);
+    }
+
+    .notification-content {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .notification-post-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .story-viewer {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-viewer.hidden {
+      display: none !important;
+    }
+
+    .story-progress {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+    }
+
+    .story-progress-bar {
+      height: 100%;
+      background: white;
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+
+    .story-close {
+      position: absolute;
+      top: 40px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .story-content {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .story-info {
+      position: absolute;
+      top: 60px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .story-info .avatar {
+      border: 2px solid white;
+    }
+
+    .context-menu {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 150;
+      min-width: 200px;
+      overflow: hidden;
+    }
+
+    .context-menu.hidden {
+      display: none !important;
+    }
+
+    .context-menu-item {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .context-menu-item:hover {
+      background: var(--soft);
+    }
+
+    .context-menu-item.danger {
+      color: var(--danger);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      animation: toastSlide 0.3s ease;
+      pointer-events: auto;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pull-refresh {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .pull-refresh.visible {
+      opacity: 1;
+    }
+
+    .emoji-picker {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      padding: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .emoji-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .emoji-btn:hover {
+      background: var(--soft);
+    }
+
+    .edit-profile-form {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .edit-profile-avatar {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .reels-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 4px;
+    }
+
+    .reel-item {
+      aspect-ratio: 9/16;
+      background: var(--soft);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .reel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 12px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .dm-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 70px;
+      }
+      .container {
+        padding: 0 10px 30px;
+      }
+      .header-actions {
+        display: none;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .stories {
+        margin: 12px 0;
+        padding: 12px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+      .profile-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .account-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modal-card {
+        border-radius: 0;
+        max-height: 100vh;
+      }
+      .composer, .post {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="sessionPill" class="session-pill hidden"></div>
+
+  <!-- MAIN APP -->
+  <div id="appRoot" class="hidden">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo" onclick="goHome()">Instagram</div>
+        <div class="header-actions">
+          <button onclick="goHome()" title="Ana Sayfa"><i class="fa-solid fa-house"></i></button>
+          <button onclick="openDM()" title="Mesajlar">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span id="dmBadge" class="notification-badge hidden">0</span>
+          </button>
+          <button onclick="openExplore()" title="Keşfet"><i class="fa-regular fa-compass"></i></button>
+          <button onclick="openNotifications()" title="Bildirimler">
+            <i class="fa-regular fa-heart"></i>
+            <span id="notifBadge" class="notification-badge hidden">0</span>
+          </button>
+          <button onclick="openProfile(state.currentUser)" title="Profil"><i class="fa-regular fa-user"></i></button>
+          <button onclick="toggleTheme()" title="Tema"><i class="fa-regular fa-moon" id="themeIcon"></i></button>
+          <button onclick="logout()" title="Çıkış"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-nav">
+      <div class="mobile-nav-inner">
+        <button onclick="goHome()"><i class="fa-solid fa-house"></i></button>
+        <button onclick="openSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button onclick="openCreatePost()"><i class="fa-regular fa-square-plus" style="font-size: 28px;"></i></button>
+        <button onclick="openReels()"><i class="fa-solid fa-clapperboard"></i></button>
+        <button onclick="openProfile(state.currentUser)">
+          <div class="avatar" style="width: 28px; height: 28px; font-size: 12px;" id="mobileAvatar">I</div>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <section id="stories" class="stories"></section>
+      
+      <main class="layout">
+        <section class="feed">
+          <div class="card composer" id="composerCard">
+            <div class="composer-head">
+              <div id="composerAvatar" class="avatar">I</div>
+              <div>
+                <div id="composerName" class="username">Gönderi oluştur</div>
+                <div class="muted">Fotoğraf ve açıklama paylaş</div>
+              </div>
+            </div>
+            <div class="composer-grid">
+              <textarea id="captionInput" class="textarea" placeholder="Bir açıklama yaz..."></textarea>
+              <input id="imageUrlInput" class="input" type="url" placeholder="Fotoğraf bağlantısı ekle: https://..." />
+              <div class="composer-actions">
+                <div class="composer-meta">
+                  <input id="imageFileInput" type="file" accept="image/*,video/*" style="display: none;" />
+                  <button class="btn btn-secondary" type="button" onclick="document.getElementById('imageFileInput').click()">
+                    <i class="fa-regular fa-image"></i> Fotoğraf
+                  </button>
+                  <button class="btn btn-secondary" type="button" onclick="openEmojiPicker('caption')">
+                    <i class="fa-regular fa-face-smile"></i> Emoji
+                  </button>
+                </div>
+                <button class="btn" type="button" onclick="createPost()">Paylaş</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button id="tab-all" class="tab active" onclick="setFeedMode('all')">Senin İçin</button>
+            <button id="tab-following" class="tab" onclick="setFeedMode('following')">Takip</button>
+            <button id="tab-mine" class="tab" onclick="setFeedMode('mine')">Profil</button>
+          </div>
+
+          <div id="feedStatus" class="feed-status">Gönderiler hazırlanıyor...</div>
+          <div id="pullRefresh" class="pull-refresh"><i class="fa-solid fa-rotate"></i> Yenilemek için çek</div>
+          <div id="feedList"></div>
+        </section>
+
+        <aside class="sidebar">
+          <div>
+            <div class="sidebar-title">Senin Hesabın</div>
+            <div id="accountCard" class="card account-card"></div>
+          </div>
+          <div>
+            <div class="sidebar-title">Popüler Etiketler</div>
+            <div id="tagList" class="tag-wrap"></div>
+          </div>
+          <div>
+            <div class="sidebar-title">Senin İçin Öneriler</div>
+            <div class="card">
+              <div id="suggestionList" class="suggestion-list"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">Instagram</div>
+      
+      <div id="loginView">
+        <form class="login-form" onsubmit="event.preventDefault(); login();">
+          <input id="loginUsername" class="login-input" type="text" placeholder="Kullanıcı adı" required />
+          <input id="loginPassword" class="login-input" type="password" placeholder="Şifre" required />
+          <button type="submit" class="login-submit">Giriş Yap</button>
+        </form>
+        
+        <div class="forgot-password">
+          <a onclick="showForgotPassword()">Şifreni mi unuttun?</a>
+        </div>
+        
+        <div class="divider"><span>VEYA</span></div>
+        
+        <div class="login-links">
+          <button onclick="showRegister()">Hesap Oluştur</button>
+        </div>
+        
+        <div class="demo-box">
+          <p>Demo hesaplarla giriş yapabilirsin. Şifre: <strong>demo123</strong></p>
+          <div id="demoUsers" class="demo-users"></div>
+        </div>
+      </div>
+
+      <div id="registerView" class="hidden">
+        <form class="login-form" onsubmit="event.preventDefault(); register();">
+          <input id="registerUsername" class="login-input" type="text" placeholder="Kullanıcı adı" required />
+          <input id="registerEmail" class="login-input" type="email" placeholder="E-posta" required />
+          <input id="registerFullName" class="login-input" type="text" placeholder="Ad Soyad" />
+          <input id="registerPassword" class="login-input" type="password" placeholder="Şifre" required />
+          <input id="registerPassword2" class="login-input" type="password" placeholder="Şifreyi Onayla" required />
+          <button type="submit" class="login-submit">Hesap Oluştur</button>
+        </form>
+        <div class="login-links">
+          <button onclick="showLogin()">Giriş Yap</button>
+        </div>
+      </div>
+
+      <div id="forgotPasswordView" class="hidden">
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; margin-bottom: 8px;">Şifre Sıfırlama</h3>
+          <p style="font-size: 13px; color: var(--muted);">E-posta adresini gir, şifre sıfırlama bağlantısı gönderelim.</p>
+        </div>
+        <form class="login-form" onsubmit="event.preventDefault(); sendResetLink();">
+          <input id="resetEmail" class="login-input" type="email" placeholder="E-posta adresi" required />
+          <button type="submit" class="login-submit">Bağlantı Gönder</button>
+        </form>
+        <div class="login-links">
+          <button onclick="showLogin()">Girişe Dön</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="searchModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Arama</h3>
+        <button class="close-btn" onclick="closeSearch()">×</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" class="input" type="text" placeholder="Kullanıcı adı veya hashtag ara..." oninput="renderSearch()" />
+        <div id="searchHistory" class="search-history"></div>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Profil</h3>
+        <button class="close-btn" onclick="closeProfile()">×</button>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <div id="exploreModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="exploreTitle">Keşfet</h3>
+        <button class="close-btn" onclick="closeExplore()">×</button>
+      </div>
+      <div id="exploreGrid" class="explore-grid"></div>
+    </div>
+  </div>
+
+  <div id="dmModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 900px;">
+      <div class="modal-head">
+        <h3>Mesajlar</h3>
+        <button class="close-btn" onclick="closeDM()">×</button>
+      </div>
+      <div class="dm-container">
+        <div class="dm-sidebar" id="dmSidebar"></div>
+        <div class="dm-chat" id="dmChat"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notificationsModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-head">
+        <h3>Bildirimler</h3>
+        <button class="close-btn" onclick="closeNotifications()">×</button>
+      </div>
+      <div id="notificationsList" style="max-height: 600px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <div id="reelsModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-head">
+        <h3>Reels</h3>
+        <button class="close-btn" onclick="closeReels()">×</button>
+      </div>
+      <div id="reelsGrid" class="reels-container"></div>
+    </div>
+  </div>
+
+  <div id="storyViewer" class="story-viewer hidden">
+    <button class="story-close" onclick="closeStory()">×</button>
+    <div class="story-progress">
+      <div class="story-progress-bar" id="storyProgress" style="width: 0%"></div>
+    </div>
+    <div class="story-info" id="storyInfo"></div>
+    <img id="storyImage" class="story-content" src="" alt="Story" />
+  </div>
+
+  <div id="emojiModal" class="modal hidden" onclick="if(event.target === this) closeEmojiPicker();">
+    <div class="modal-card" style="max-width: 400px;" onclick="event.stopPropagation();">
+      <div class="modal-head">
+        <h3>Emoji Ekle</h3>
+        <button class="close-btn" onclick="closeEmojiPicker()">×</button>
+      </div>
+      <div class="emoji-picker" id="emojiPicker"></div>
+    </div>
+  </div>
+
+  <div id="editProfileModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-head">
+        <h3>Profili Düzenle</h3>
+        <button class="close-btn" onclick="closeEditProfile()">×</button>
+      </div>
+      <div class="edit-profile-form" id="editProfileForm"></div>
+    </div>
+  </div>
+
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+'''
+
+# Dosyaya yaz
+with open('/mnt/agents/output/instagram_fixed.html', 'w', encoding='utf-8') as f:
+    f.write(fixed_html)
+
+print("HTML başlık kısmı yazıldı. JavaScript ekleniyor...")
+js_part1 = '''
+    // Storage Keys
+    const STORAGE = {
+      users: "ig_clone_users",
+      posts: "ig_clone_posts",
+      session: "ig_clone_session",
+      theme: "ig_clone_theme",
+      messages: "ig_clone_messages",
+      notifications: "ig_clone_notifications",
+      searchHistory: "ig_clone_search_history",
+      savedPosts: "ig_clone_saved",
+      stories: "ig_clone_stories"
+    };
+
+    // Global State
+    const state = {
+      users: {},
+      posts: [],
+      messages: {},
+      notifications: [],
+      searchHistory: [],
+      savedPosts: [],
+      stories: [],
+      currentUser: null,
+      feedMode: "all",
+      activeProfile: null,
+      activeChat: null,
+      activeExploreTag: null,
+      currentStoryIndex: 0,
+      storyInterval: null,
+      unreadCount: { dm: 0, notifications: 0 },
+      emojiTarget: null
+    };
+
+    // Emoji List
+    const EMOJIS = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥸','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠','😈','👿','👹','👺','🤡','💩','👻','💀','☠️','👽','👾','🤖','🎃','😺','😸','😹','😻','😼','😽','🙀','😿','😾','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟','☮️','✝️','☪️','🕉','☸️','✡️','🔯','🕎','☯️','☦️','🛐','⛎','♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓','🆔','⚛️','🉑','☢️','☣️','📴','📳','🈶','🈚','🈸','🈺','🈷️','✴️','🆚','💮','🉐','㊙️','㊗️','🈴','🈵','🈹','🈲','🅰️','🅱️','🆎','🆑','🅾️','🆘','❌','⭕','🛑','⛔','📛','🚫','💯','💢','♨️','🚷','🚯','🚳','🚱','🔞','📵','🚭','❗','❕','❓','❔','‼️','⁉️','🔅','🔆','〽️','⚠️','🚸','🔱','⚜️','🔰','♻️','✅','🈯','💹','❇️','✳️','❎','🌐','💠','Ⓜ️','🌀','💤','🏧','🚾','♿','🅿️','🈳','🈂','🛂','🛃','🛄','🛅','🛗','🚹','🚺','🚼','⚧','🚻','🚮','🎦','📶','🈁','🔣','ℹ️','🔤','🔡','🔠','🆖','🆗','🆙','🆒','🆕','🆓','0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟','🔢','#️⃣','*️⃣','⏏️','▶️','⏸','⏯','⏹','⏺','⏭','⏮','⏩','⏪','⏫','⏬','◀️','🔼','🔽','➡️','⬅️','⬆️','⬇️','↗️','↘️','↙️','↖️','↕️','↔️','↪️','↩️','⤴️','⤵️','🔀','🔁','🔂','🔄','🔃','🎵','🎶','➕','➖','➗','✖️','💲','💱','™️','©️','®️','〰️','➰','➿','🔚','🔙','🔛','🔝','🔜','✔️','☑️','🔘','🔴','🟠','🟡','🟢','🔵','🟣','⚫','⚪','🟤','🔺','🔻','🔸','🔹','🔶','🔷','🔳','🔲','▪️','▫️','◾','◽','◼️','◻️','🟥','🟧','🟨','🟩','🟦','🟪','⬛','⬜','🟫','🔈','🔇','🔉','🔊','🔔','🔕','📣','📢','👁‍🗨','💬','💭','🗯','♠️','♣️','♥️','♦️','🃏','🎴','🀄','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛','🕜','🕝','🕞','🕟','🕠','🕡','🕢','🕣','🕤','🕥','🕦','🕧'];
+
+    // Initialize App
+    init();
+
+    function init() {
+      loadTheme();
+      loadState();
+      seedDemoData();
+      loadState();
+      renderDemoUsers();
+      initEmojiPicker();
+      initPullToRefresh();
+
+      if (state.currentUser && state.users[state.currentUser]) {
+        showApp();
+        startNotificationCheck();
+      } else {
+        showLogin();
+      }
+    }
+
+    function loadState() {
+      state.users = safeParse(localStorage.getItem(STORAGE.users), {});
+      state.posts = safeParse(localStorage.getItem(STORAGE.posts), []);
+      state.messages = safeParse(localStorage.getItem(STORAGE.messages), {});
+      state.notifications = safeParse(localStorage.getItem(STORAGE.notifications), []);
+      state.searchHistory = safeParse(localStorage.getItem(STORAGE.searchHistory), []);
+      state.savedPosts = safeParse(localStorage.getItem(STORAGE.savedPosts), []);
+      state.stories = safeParse(localStorage.getItem(STORAGE.stories), []);
+      state.currentUser = localStorage.getItem(STORAGE.session) || null;
+    }
+
+    function saveUsers() {
+      localStorage.setItem(STORAGE.users, JSON.stringify(state.users));
+    }
+
+    function savePosts() {
+      localStorage.setItem(STORAGE.posts, JSON.stringify(state.posts));
+    }
+
+    function saveMessages() {
+      localStorage.setItem(STORAGE.messages, JSON.stringify(state.messages));
+    }
+
+    function saveNotifications() {
+      localStorage.setItem(STORAGE.notifications, JSON.stringify(state.notifications));
+    }
+
+    function saveSearchHistory() {
+      localStorage.setItem(STORAGE.searchHistory, JSON.stringify(state.searchHistory.slice(0, 10)));
+    }
+
+    function saveSavedPosts() {
+      localStorage.setItem(STORAGE.savedPosts, JSON.stringify(state.savedPosts));
+    }
+
+    function saveStories() {
+      localStorage.setItem(STORAGE.stories, JSON.stringify(state.stories));
+    }
+
+    function safeParse(value, fallback) {
+      try {
+        return JSON.parse(value) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function loadTheme() {
+      if (localStorage.getItem(STORAGE.theme) === "dark") {
+        document.body.classList.add("dark");
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem(STORAGE.theme, isDark ? "dark" : "light");
+      document.getElementById("themeIcon").className = isDark ? "fa-regular fa-sun" : "fa-regular fa-moon";
+    }
+
+    function seedDemoData() {
+      if (Object.keys(state.users).length || state.posts.length) return;
+
+      const now = Date.now();
+
+      state.users = {
+        ada: {
+          username: "ada",
+          email: "ada@demo.com",
+          password: "demo123",
+          fullName: "Ada Yılmaz",
+          bio: "Renkli şehir kareleri ve tasarım notları. 📸",
+          avatar: null,
+          followers: ["mert", "ece", "atlas"],
+          following: ["mert", "ece"],
+          isPrivate: false,
+          isVerified: true,
+          website: "",
+          createdAt: new Date(now - 86400000 * 30).toISOString()
+        },
+        mert: {
+          username: "mert",
+          email: "mert@demo.com",
+          password: "demo123",
+          fullName: "Mert Kaya",
+          bio: "Kod, kahve ve gece yürüyüşleri. ☕💻",
+          avatar: null,
+          followers: ["ada", "ece"],
+          following: ["ada", "ece", "atlas"],
+          isPrivate: false,
+          isVerified: false,
+          website: "github.com/mert",
+          createdAt: new Date(now - 86400000 * 25).toISOString()
+        },
+        ece: {
+          username: "ece",
+          email: "ece@demo.com",
+          password: "demo123",
+          fullName: "Ece Demir",
+          bio: "Minimal kareler, sakin tonlar. 🌿",
+          avatar: null,
+          followers: ["ada", "mert", "atlas"],
+          following: ["ada", "mert"],
+          isPrivate: false,
+          isVerified: true,
+          website: "",
+          createdAt: new Date(now - 86400000 * 20).toISOString()
+        },
+        atlas: {
+          username: "atlas",
+          email: "atlas@demo.com",
+          password: "demo123",
+          fullName: "Atlas Şahin",
+          bio: "Yeni keşifler ve kısa notlar. ✈️",
+          avatar: null,
+          followers: ["ece"],
+          following: ["ada", "ece", "mert"],
+          isPrivate: true,
+          isVerified: false,
+          website: "",
+          createdAt: new Date(now - 86400000 * 10).toISOString()
+        }
+      };
+
+      state.posts = [
+        {
+          id: now - 1,
+          username: "ada",
+          caption: "Sabah ışığı bugün tam istediğim gibi vurdu. #istanbul #tasarım #günlük #morning",
+          imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&h=900&fit=crop",
+          likes: ["mert", "ece", "atlas"],
+          comments: [
+            { id: 1, username: "mert", text: "Renkler çok iyi durmuş. 🔥", likes: ["ada"], createdAt: new Date(now - 3600000).toISOString() },
+            { id: 2, username: "ece", text: "Kadraj baya güçlü olmuş!", likes: [], createdAt: new Date(now - 1800000).toISOString() }
+          ],
+          savedBy: ["mert"],
+          createdAt: new Date(now - 2 * 3600000).toISOString(),
+          location: "İstanbul, Türkiye"
+        },
+        {
+          id: now - 2,
+          username: "mert",
+          caption: "Yeni arayüz denemesi. Sade ama boş hissettirmesin diye biraz ritim ekledim. #ui #frontend #coding",
+          imageUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=900&fit=crop",
+          likes: ["ada", "ece", "atlas"],
+          comments: [
+            { id: 3, username: "ada", text: "Kart yapısı çok temiz. 👏", likes: ["mert"], createdAt: new Date(now - 7200000).toISOString() }
+          ],
+          savedBy: ["ada", "ece"],
+          createdAt: new Date(now - 5 * 3600000).toISOString(),
+          location: "Home Office"
+        },
+        {
+          id: now - 3,
+          username: "ece",
+          caption: "Bugünün paleti: soğuk mavi, sıcak bej ve küçük bir kontrast dokunuşu. #renk #inspo #design",
+          imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&h=900&fit=crop",
+          likes: ["ada", "mert", "atlas"],
+          comments: [],
+          savedBy: [],
+          createdAt: new Date(now - 8 * 3600000).toISOString(),
+          location: "Studio"
+        },
+        {
+          id: now - 4,
+          username: "atlas",
+          caption: "İlk gönderi. Buraya küçük keşif notları bırakacağım. #başlangıç #keşfet #travel",
+          imageUrl: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&h=900&fit=crop",
+          likes: ["ada", "ece"],
+          comments: [
+            { id: 4, username: "mert", text: "Hoş geldin! 🎉", likes: ["atlas"], createdAt: new Date(now - 14400000).toISOString() }
+          ],
+          savedBy: ["ada"],
+          createdAt: new Date(now - 16 * 3600000).toISOString(),
+          location: "Unknown"
+        },
+        {
+          id: now - 5,
+          username: "ada",
+          caption: "Kahve molası ☕ #coffee #break #work",
+          imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=900&fit=crop",
+          likes: ["mert", "ece", "atlas"],
+          comments: [],
+          savedBy: [],
+          createdAt: new Date(now - 24 * 3600000).toISOString(),
+          location: "Karaköy"
+        }
+      ];
+
+      // Demo stories
+      state.stories = [
+        {
+          id: now - 100,
+          username: "ada",
+          imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&h=1067&fit=crop",
+          createdAt: new Date(now - 3600000).toISOString(),
+          viewedBy: []
+        },
+        {
+          id: now - 101,
+          username: "mert",
+          imageUrl: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=1067&fit=crop",
+          createdAt: new Date(now - 7200000).toISOString(),
+          viewedBy: []
+        },
+        {
+          id: now - 102,
+          username: "ece",
+          imageUrl: "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=600&h=1067&fit=crop",
+          createdAt: new Date(now - 10800000).toISOString(),
+          viewedBy: []
+        }
+      ];
+
+      // Demo messages
+      state.messages = {
+        "ada-mert": [
+          { id: 1, sender: "mert", text: "Merhaba! Fotoğrafların çok güzel", timestamp: new Date(now - 86400000).toISOString(), read: true },
+          { id: 2, sender: "ada", text: "Teşekkür ederim! 🙏", timestamp: new Date(now - 86000000).toISOString(), read: true },
+          { id: 3, sender: "mert", text: "Yeni proje ne durumda?", timestamp: new Date(now - 3600000).toISOString(), read: false }
+        ],
+        "ada-ece": [
+          { id: 4, sender: "ece", text: "Yarın buluşalım mı?", timestamp: new Date(now - 7200000).toISOString(), read: false }
+        ]
+      };
+
+      // Demo notifications
+      state.notifications = [
+        { id: 1, type: "like", username: "mert", postId: now - 1, read: false, timestamp: new Date(now - 3600000).toISOString() },
+        { id: 2, type: "comment", username: "ece", postId: now - 1, text: "Kadraj baya güçlü olmuş!", read: false, timestamp: new Date(now - 1800000).toISOString() },
+        { id: 3, type: "follow", username: "atlas", read: true, timestamp: new Date(now - 86400000).toISOString() }
+      ];
+
+      saveUsers();
+      savePosts();
+      saveMessages();
+      saveNotifications();
+      saveStories();
+    }
+
+    function showApp() {
+      document.getElementById("appRoot").classList.remove("hidden");
+      document.getElementById("loginScreen").classList.add("hidden");
+      renderAll();
+      updateBadges();
+    }
+
+    function showLogin() {
+      document.getElementById("appRoot").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("registerView").classList.add("hidden");
+      document.getElementById("forgotPasswordView").classList.add("hidden");
+    }
+
+    function showRegister() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("registerView").classList.remove("hidden");
+      document.getElementById("forgotPasswordView").classList.add("hidden");
+    }
+
+    function showForgotPassword() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("registerView").classList.add("hidden");
+      document.getElementById("forgotPasswordView").classList.remove("hidden");
+    }
+
+    function sendResetLink() {
+      const email = document.getElementById("resetEmail").value.trim();
+      
+      if (!email || !email.includes("@")) {
+        showToast("Geçerli bir e-posta adresi girin", "error");
+        return;
+      }
+
+      // Check if email exists
+      const user = Object.values(state.users).find(u => u.email === email);
+      if (!user) {
+        showToast("Bu e-posta ile kayıtlı kullanıcı bulunamadı", "error");
+        return;
+      }
+
+      // Generate reset token
+      const resetToken = generateToken();
+      user.resetToken = resetToken;
+      user.resetExpiry = Date.now() + 3600000; // 1 hour
+      saveUsers();
+
+      showToast(`Şifre sıfırlama bağlantısı ${email} adresine gönderildi! (Demo: Token: ${resetToken})`, "success");
+      
+      setTimeout(() => {
+        showLogin();
+      }, 3000);
+    }
+
+    function generateToken() {
+      return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    }
+
+    function login() {
+      const username = normalize(document.getElementById("loginUsername").value);
+      const password = document.getElementById("loginPassword").value;
+
+      if (!username || !password) {
+        showToast("Kullanıcı adı ve şifre girin", "error");
+        return;
+      }
+
+      const user = state.users[username];
+      if (!user) {
+        showToast("Kullanıcı bulunamadı", "error");
+        return;
+      }
+
+      if (user.password !== password) {
+        showToast("Şifre yanlış", "error");
+        return;
+      }
+
+      state.currentUser = username;
+      localStorage.setItem(STORAGE.session, username);
+      showApp();
+      showToast(`Hoş geldin, @${username}!`, "success");
+    }
+
+    function register() {
+      const username = normalize(document.getElementById("registerUsername").value);
+      const email = document.getElementById("registerEmail").value.trim();
+      const fullName = document.getElementById("registerFullName").value.trim();
+      const password = document.getElementById("registerPassword").value;
+      const password2 = document.getElementById("registerPassword2").value;
+
+      if (!username || !email || !password || !password2) {
+        showToast("Tüm alanları doldurun", "error");
+        return;
+      }
+
+      if (!/^[a-z0-9._]{3,20}$/.test(username)) {
+        showToast("Kullanıcı adı 3-20 karakter, küçük harf/rakam/nokta/alt çizgi olmalı", "error");
+        return;
+      }
+
+      if (state.users[username]) {
+        showToast("Bu kullanıcı adı zaten alınmış", "error");
+        return;
+      }
+
+      if (!email.includes("@")) {
+        showToast("Geçerli bir e-posta girin", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast("Şifre en az 6 karakter olmalı", "error");
+        return;
+      }
+
+      if (password !== password2) {
+        showToast("Şifreler eşleşmiyor", "error");
+        return;
+      }
+
+      state.users[username] = {
+        username,
+        email,
+        fullName: fullName || username,
+        password,
+        bio: "Yeni katıldı. 📱",
+        avatar: null,
+        followers: [],
+        following: [],
+        isPrivate: false,
+        isVerified: false,
+        website: "",
+        createdAt: new Date().toISOString()
+      };
+
+      saveUsers();
+      state.currentUser = username;
+      localStorage.setItem(STORAGE.session, username);
+      renderDemoUsers();
+      showApp();
+      showToast("Hesabın oluşturuldu! 🎉", "success");
+    }
+
+    function logout() {
+      state.currentUser = null;
+      localStorage.removeItem(STORAGE.session);
+      closeAllModals();
+      showLogin();
+      showToast("Çıkış yapıldı", "info");
+    }
+
+    function quickLogin(username) {
+      document.getElementById("loginUsername").value = username;
+      document.getElementById("loginPassword").value = "demo123";
+      login();
+    }
+
+    function renderDemoUsers() {
+      const wrap = document.getElementById("demoUsers");
+      wrap.innerHTML = "";
+
+      Object.keys(state.users).slice(0, 4).forEach((username) => {
+        const btn = document.createElement("button");
+        btn.className = "demo-user";
+        btn.textContent = username;
+        btn.onclick = () => quickLogin(username);
+        wrap.appendChild(btn);
+      });
+    }
+
+    // Utility Functions
+    function normalize(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getAvatarLetter(username) {
+      return (username || "i")[0].toUpperCase();
+    }
+
+    function extractTags(text) {
+      return String(text || "").match(/#[A-Za-z0-9_ğüşöçıİĞÜŞÖÇ]+/g) || [];
+    }
+
+    function formatCaption(text) {
+      const safe = escapeHtml(text).replace(/\\n/g, "<br>");
+      return safe.replace(/#[A-Za-z0-9_ğüşöçıİĞÜŞÖÇ]+/g, (tag) => {
+        return `<span class="hashtag" onclick="openExplore('${tag.toLowerCase()}')">${tag}</span>`;
+      });
+    }
+
+    function formatRelativeTime(dateString) {
+      const diff = Date.now() - new Date(dateString).getTime();
+      const minute = 60000;
+      const hour = 3600000;
+      const day = 86400000;
+      const week = 604800000;
+
+      if (diff < minute) return "AZ ÖNCE";
+      if (diff < hour) return `${Math.floor(diff / minute)} DK`;
+      if (diff < day) return `${Math.floor(diff / hour)} SA`;
+      if (diff < week) return `${Math.floor(diff / day)} GÜN`;
+      return new Date(dateString).toLocaleDateString("tr-TR");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      
+      if (type === "error") toast.style.background = "#ed4956";
+      if (type === "success") toast.style.background = "#00d26a";
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+'''
+
+# JavaScript'i dosyaya ekle
+with open('/mnt/agents/output/instagram_clone.html', 'a', encoding='utf-8') as f:
+    f.write(js_part1)
+
+print("JavaScript Part 1 eklendi (Utility functions, Auth, State management)")
+print(f"Toplam dosya boyutu şu ana kadar: {len(js_part1)} karakter JS eklendi")
+js_part2 = '''
+    // Rendering Functions
+    function renderAll() {
+      renderSessionPill();
+      renderComposer();
+      renderStories();
+      renderFeedTabs();
+      renderFeed();
+      renderAccountCard();
+      renderTags();
+      renderSuggestions();
+      updateMobileAvatar();
+    }
+
+    function renderSessionPill() {
+      const pill = document.getElementById("sessionPill");
+      if (!state.currentUser) {
+        pill.classList.add("hidden");
+        return;
+      }
+
+      pill.classList.remove("hidden");
+      pill.textContent = `@${state.currentUser}`;
+    }
+
+    function renderComposer() {
+      const username = state.currentUser || "instagram";
+      document.getElementById("composerAvatar").textContent = getAvatarLetter(username);
+      document.getElementById("composerName").textContent = username;
+    }
+
+    function renderStories() {
+      const root = document.getElementById("stories");
+      root.innerHTML = "";
+
+      // Add story button
+      const addStory = document.createElement("div");
+      addStory.className = "story add-story";
+      addStory.onclick = () => createStory();
+      addStory.innerHTML = `
+        <div class="story-ring">
+          <div class="story-avatar" style="font-size: 24px;">+</div>
+        </div>
+        <div class="story-name">Hikaye Ekle</div>
+      `;
+      root.appendChild(addStory);
+
+      // Get unique users with stories
+      const storyUsers = [...new Set(state.stories.map(s => s.username))];
+      
+      // Add current user first if has stories
+      if (state.currentUser && storyUsers.includes(state.currentUser)) {
+        storyUsers.splice(storyUsers.indexOf(state.currentUser), 1);
+        storyUsers.unshift(state.currentUser);
+      }
+
+      storyUsers.slice(0, 10).forEach((username) => {
+        const userStories = state.stories.filter(s => s.username === username);
+        const hasUnviewed = userStories.some(s => !s.viewedBy.includes(state.currentUser));
+        
+        const el = document.createElement("div");
+        el.className = "story";
+        el.onclick = () => viewStory(username);
+        el.innerHTML = `
+          <div class="story-ring" style="${!hasUnviewed ? 'background: var(--soft);' : ''}">
+            <div class="story-avatar">${escapeHtml(getAvatarLetter(username))}</div>
+          </div>
+          <div class="story-name">${escapeHtml(username === state.currentUser ? "Sen" : username)}</div>
+        `;
+        root.appendChild(el);
+      });
+    }
+
+    function createStory() {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.onchange = async (e) => {
+        if (e.target.files[0]) {
+          const imageUrl = await fileToDataUrl(e.target.files[0]);
+          state.stories.push({
+            id: Date.now(),
+            username: state.currentUser,
+            imageUrl,
+            createdAt: new Date().toISOString(),
+            viewedBy: []
+          });
+          saveStories();
+          renderStories();
+          showToast("Hikaye eklendi!", "success");
+        }
+      };
+      input.click();
+    }
+
+    function viewStory(username) {
+      const userStories = state.stories.filter(s => s.username === username);
+      if (!userStories.length) return;
+
+      state.currentStoryIndex = 0;
+      const story = userStories[0];
+      
+      // Mark as viewed
+      if (!story.viewedBy.includes(state.currentUser)) {
+        story.viewedBy.push(state.currentUser);
+        saveStories();
+        renderStories();
+      }
+
+      document.getElementById("storyViewer").classList.remove("hidden");
+      document.getElementById("storyImage").src = story.imageUrl;
+      document.getElementById("storyInfo").innerHTML = `
+        <div class="avatar">${escapeHtml(getAvatarLetter(username))}</div>
+        <div>
+          <div style="font-weight: 600;">${escapeHtml(username)}</div>
+          <div style="font-size: 12px; opacity: 0.8;">${formatRelativeTime(story.createdAt)}</div>
+        </div>
+      `;
+
+      // Progress bar animation
+      let progress = 0;
+      const progressBar = document.getElementById("storyProgress");
+      state.storyInterval = setInterval(() => {
+        progress += 2;
+        progressBar.style.width = progress + "%";
+        if (progress >= 100) {
+          closeStory();
+        }
+      }, 100);
+    }
+
+    function closeStory() {
+      clearInterval(state.storyInterval);
+      document.getElementById("storyViewer").classList.add("hidden");
+      document.getElementById("storyProgress").style.width = "0%";
+    }
+
+    function renderFeedTabs() {
+      ["all", "following", "mine"].forEach((mode) => {
+        const el = document.getElementById(`tab-${mode}`);
+        el.classList.toggle("active", state.feedMode === mode);
+      });
+    }
+
+    function setFeedMode(mode) {
+      state.feedMode = mode;
+      renderFeedTabs();
+      renderFeed();
+    }
+
+    function getSortedPosts() {
+      return [...state.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    function getVisiblePosts() {
+      const posts = getSortedPosts();
+
+      if (state.feedMode === "mine") {
+        return posts.filter((post) => post.username === state.currentUser);
+      }
+
+      if (state.feedMode === "following") {
+        const following = new Set([state.currentUser, ...(state.users[state.currentUser]?.following || [])]);
+        return posts.filter((post) => following.has(post.username));
+      }
+
+      return posts;
+    }
+
+    function renderFeed() {
+      const root = document.getElementById("feedList");
+      const status = document.getElementById("feedStatus");
+      const posts = getVisiblePosts();
+
+      const labels = {
+        all: "senin için",
+        following: "takip",
+        mine: "profil"
+      };
+
+      status.textContent = `${posts.length} gönderi • ${labels[state.feedMode]}`;
+
+      if (!posts.length) {
+        root.innerHTML = `<div class="card empty">Bu görünümde henüz gönderi yok.</div>`;
+        return;
+      }
+
+      root.innerHTML = posts.map((post) => {
+        const liked = post.likes.includes(state.currentUser);
+        const saved = state.savedPosts.includes(post.id);
+        const isOwner = post.username === state.currentUser;
+        
+        // Comments (show max 2, then "view all")
+        let commentsHtml = "";
+        if (post.comments.length > 0) {
+          const visibleComments = post.comments.slice(-2);
+          commentsHtml = visibleComments.map((comment) => `
+            <div class="comment">
+              <div class="comment-content">
+                <strong>${escapeHtml(comment.username)}</strong> ${escapeHtml(comment.text)}
+              </div>
+              <div class="comment-actions">
+                <span class="comment-like ${comment.likes?.includes(state.currentUser) ? 'liked' : ''}" onclick="toggleCommentLike(${post.id}, ${comment.id})">
+                  <i class="${comment.likes?.includes(state.currentUser) ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                </span>
+                ${comment.username === state.currentUser ? `<span class="comment-delete" onclick="deleteComment(${post.id}, ${comment.id})"><i class="fa-solid fa-trash"></i></span>` : ""}
+              </div>
+            </div>
+          `).join("");
+          
+          if (post.comments.length > 2) {
+            commentsHtml = `<div class="view-all-comments" onclick="showAllComments(${post.id})">Tüm ${post.comments.length} yorumu gör</div>` + commentsHtml;
+          }
+        }
+
+        return `
+          <article class="card post" id="post-${post.id}">
+            <div class="post-head">
+              <div class="post-user">
+                <div class="avatar">${escapeHtml(getAvatarLetter(post.username))}</div>
+                <div>
+                  <div class="username" onclick="openProfile('${post.username}')">${escapeHtml(post.username)}</div>
+                  ${post.location ? `<div class="muted" style="font-size: 11px;"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(post.location)}</div>` : ""}
+                </div>
+              </div>
+
+              <button class="post-more" onclick="showPostOptions(${post.id}, event)">
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            </div>
+
+            <div class="post-image-container" ondblclick="doubleTapLike(${post.id})">
+              <img class="post-image" src="${escapeHtml(post.imageUrl)}" alt="Post" loading="lazy" />
+              <div class="double-tap-heart" id="heart-${post.id}"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <div class="post-actions">
+              <div class="post-actions-left">
+                <button class="icon-btn ${liked ? "liked" : ""}" onclick="toggleLike(${post.id})" title="Beğen">
+                  <i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i>
+                </button>
+                <button class="icon-btn" onclick="focusComment(${post.id})" title="Yorum">
+                  <i class="fa-regular fa-comment"></i>
+                </button>
+                <button class="icon-btn" onclick="sharePost(${post.id})" title="Paylaş">
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </div>
+              <button class="icon-btn ${saved ? "saved" : ""}" onclick="toggleSave(${post.id})" title="Kaydet">
+                <i class="${saved ? "fa-solid" : "fa-regular"} fa-bookmark"></i>
+              </button>
+            </div>
+
+            <div class="post-body">
+              <div class="post-likes" onclick="showLikes(${post.id})">${post.likes.length} beğeni</div>
+              <div class="post-caption">
+                <strong>${escapeHtml(post.username)}</strong> ${formatCaption(post.caption)}
+              </div>
+              <div class="post-time">${formatRelativeTime(post.createdAt)}</div>
+              
+              <div class="comments">${commentsHtml}</div>
+
+              <div class="comment-input-row">
+                <input id="comment-${post.id}" class="comment-input" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter') addComment(${post.id})" />
+                <button class="comment-send" onclick="addComment(${post.id})">Paylaş</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAccountCard() {
+      const root = document.getElementById("accountCard");
+
+      if (!state.currentUser) {
+        root.innerHTML = `<div class="empty">Önce giriş yap.</div>`;
+        return;
+      }
+
+      const user = state.users[state.currentUser];
+      const postCount = state.posts.filter((post) => post.username === state.currentUser).length;
+      const followers = user.followers.length;
+      const following = user.following.length;
+      const tags = new Set(state.posts.filter((post) => post.username === state.currentUser).flatMap((post) => extractTags(post.caption)));
+
+      root.innerHTML = `
+        <div class="account-head">
+          <div class="avatar lg">${escapeHtml(getAvatarLetter(user.username))}</div>
+          <div style="flex: 1;">
+            <div class="account-name">${escapeHtml(user.fullName || user.username)}</div>
+            <div class="account-bio">${escapeHtml(user.bio || "Fotoğraflarını ve anlarını burada paylaş.")}</div>
+            ${user.website ? `<div style="font-size: 12px; color: var(--blue); margin-top: 4px;"><i class="fa-solid fa-link"></i> ${escapeHtml(user.website)}</div>` : ""}
+          </div>
+        </div>
+
+        <div class="account-stats">
+          <div class="account-stat" onclick="setFeedMode('mine')">
+            <strong>${postCount}</strong>
+            <span>Gönderi</span>
+          </div>
+          <div class="account-stat" onclick="openFollowers('${state.currentUser}')">
+            <strong>${followers}</strong>
+            <span>Takipçi</span>
+          </div>
+          <div class="account-stat" onclick="openFollowing('${state.currentUser}')">
+            <strong>${following}</strong>
+            <span>Takip</span>
+          </div>
+          <div class="account-stat">
+            <strong>${tags.size}</strong>
+            <span>Etiket</span>
+          </div>
+        </div>
+
+        <button class="btn btn-outline" style="width: 100%; margin-top: 12px;" onclick="openEditProfile()">
+          <i class="fa-regular fa-pen-to-square"></i> Profili Düzenle
+        </button>
+      `;
+    }
+
+    function getTrendingTags() {
+      const counts = new Map();
+
+      state.posts.forEach((post) => {
+        extractTags(post.caption).forEach((tag) => {
+          const key = tag.toLowerCase();
+          counts.set(key, (counts.get(key) || 0) + 1);
+        });
+      });
+
+      return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    }
+
+    function renderTags() {
+      const root = document.getElementById("tagList");
+      const tags = getTrendingTags();
+
+      if (!tags.length) {
+        root.innerHTML = `<div class="empty">Henüz trend etiket yok.</div>`;
+        return;
+      }
+
+      root.innerHTML = tags.map(([tag, count]) => {
+        const isFollowing = state.users[state.currentUser]?.followingTags?.includes(tag);
+        return `<button class="tag ${isFollowing ? 'following' : ''}" onclick="toggleTagFollow('${tag}')">${tag} • ${count}</button>`;
+      }).join("");
+    }
+
+    function renderSuggestions() {
+      const root = document.getElementById("suggestionList");
+      if (!state.currentUser) {
+        root.innerHTML = `<div class="empty">Öneri için giriş yap.</div>`;
+        return;
+      }
+
+      const following = new Set(state.users[state.currentUser].following || []);
+      const suggestions = Object.keys(state.users)
+        .filter((username) => username !== state.currentUser && !following.has(username))
+        .sort((a, b) => {
+          const scoreA = state.users[a].followers.length + state.posts.filter((p) => p.username === a).length;
+          const scoreB = state.users[b].followers.length + state.posts.filter((p) => p.username === b).length;
+          return scoreB - scoreA;
+        })
+        .slice(0, 5);
+
+      if (!suggestions.length) {
+        root.innerHTML = `<div class="empty">Şimdilik yeni öneri yok.</div>`;
+        return;
+      }
+
+      root.innerHTML = suggestions.map((username) => {
+        const user = state.users[username];
+        return `
+          <div class="suggestion">
+            <div class="suggestion-left" onclick="openProfile('${username}')">
+              <div class="avatar">${escapeHtml(getAvatarLetter(username))}</div>
+              <div style="min-width: 0;">
+                <div class="username" style="display: flex; align-items: center; gap: 4px;">
+                  ${escapeHtml(username)}
+                  ${user.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue); font-size: 12px;"></i>' : ''}
+                </div>
+                <div class="muted">${user.followers.length} takipçi</div>
+              </div>
+            </div>
+            <button class="follow-link" onclick="toggleFollow('${username}')">Takip Et</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateMobileAvatar() {
+      const el = document.getElementById("mobileAvatar");
+      if (el && state.currentUser) {
+        el.textContent = getAvatarLetter(state.currentUser);
+      }
+    }
+'''
+
+with open('/mnt/agents/output/instagram_clone.html', 'a', encoding='utf-8') as f:
+    f.write(js_part2)
+
+print("JavaScript Part 2 eklendi (Rendering functions)")
+js_part3 = '''
+    // Post Actions
+    async function createPost() {
+      if (!state.currentUser) {
+        showToast("Önce giriş yap", "error");
+        return;
+      }
+
+      const caption = document.getElementById("captionInput").value.trim();
+      const imageUrl = document.getElementById("imageUrlInput").value.trim();
+      const imageFile = document.getElementById("imageFileInput").files[0];
+
+      if (!imageUrl && !imageFile) {
+        showToast("Fotoğraf seç veya bağlantı yapıştır", "error");
+        return;
+      }
+
+      let finalImage = imageUrl;
+
+      if (imageFile) {
+        finalImage = await fileToDataUrl(imageFile);
+      }
+
+      const newPost = {
+        id: Date.now(),
+        username: state.currentUser,
+        caption,
+        imageUrl: finalImage,
+        likes: [],
+        comments: [],
+        savedBy: [],
+        createdAt: new Date().toISOString(),
+        location: ""
+      };
+
+      state.posts.unshift(newPost);
+      savePosts();
+      
+      // Clear inputs
+      document.getElementById("captionInput").value = "";
+      document.getElementById("imageUrlInput").value = "";
+      document.getElementById("imageFileInput").value = "";
+      
+      state.feedMode = "mine";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Gönderi paylaşıldı!", "success");
+
+      // Notify followers
+      const followers = state.users[state.currentUser].followers || [];
+      followers.forEach(follower => {
+        addNotification(follower, "post", state.currentUser, newPost.id);
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        showToast(`Seçilen dosya: ${file.name}`, "info");
+      }
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toggleLike(postId) {
+      const post = state.posts.find((item) => item.id === postId);
+      if (!post) return;
+
+      const index = post.likes.indexOf(state.currentUser);
+      if (index >= 0) {
+        post.likes.splice(index, 1);
+      } else {
+        post.likes.push(state.currentUser);
+        // Notify post owner
+        if (post.username !== state.currentUser) {
+          addNotification(post.username, "like", state.currentUser, postId);
+        }
+      }
+
+      savePosts();
+      renderFeed();
+    }
+
+    function doubleTapLike(postId) {
+      const post = state.posts.find((item) => item.id === postId);
+      if (!post) return;
+
+      if (!post.likes.includes(state.currentUser)) {
+        toggleLike(postId);
+        
+        // Show heart animation
+        const heart = document.getElementById(`heart-${postId}`);
+        heart.classList.add("animate");
+        setTimeout(() => heart.classList.remove("animate"), 800);
+      }
+    }
+
+    function toggleSave(postId) {
+      const index = state.savedPosts.indexOf(postId);
+      if (index >= 0) {
+        state.savedPosts.splice(index, 1);
+        showToast("Kaydedilenlerden çıkarıldı", "info");
+      } else {
+        state.savedPosts.push(postId);
+        showToast("Kaydedildi", "success");
+      }
+      saveSavedPosts();
+      renderFeed();
+    }
+
+    function focusComment(postId) {
+      const input = document.getElementById(`comment-${postId}`);
+      if (input) {
+        input.focus();
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function addComment(postId) {
+      const input = document.getElementById(`comment-${postId}`);
+      const post = state.posts.find((item) => item.id === postId);
+
+      if (!input || !post) return;
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const comment = {
+        id: Date.now(),
+        username: state.currentUser,
+        text,
+        likes: [],
+        createdAt: new Date().toISOString()
+      };
+
+      post.comments.push(comment);
+      input.value = "";
+      savePosts();
+      renderFeed();
+
+      // Notify post owner
+      if (post.username !== state.currentUser) {
+        addNotification(post.username, "comment", state.currentUser, postId, text);
+      }
+    }
+
+    function toggleCommentLike(postId, commentId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      
+      const comment = post.comments.find(c => c.id === commentId);
+      if (!comment) return;
+
+      if (!comment.likes) comment.likes = [];
+      
+      const index = comment.likes.indexOf(state.currentUser);
+      if (index >= 0) {
+        comment.likes.splice(index, 1);
+      } else {
+        comment.likes.push(state.currentUser);
+      }
+      
+      savePosts();
+      renderFeed();
+    }
+
+    function deleteComment(postId, commentId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      post.comments = post.comments.filter(c => c.id !== commentId);
+      savePosts();
+      renderFeed();
+      showToast("Yorum silindi", "info");
+    }
+
+    function showAllComments(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      let commentsHtml = post.comments.map(comment => `
+        <div class="comment" style="padding: 12px 0; border-bottom: 1px solid var(--soft);">
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div class="avatar" style="width: 32px; height: 32px; font-size: 14px;">${getAvatarLetter(comment.username)}</div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600; font-size: 14px; margin-bottom: 2px;">${escapeHtml(comment.username)}</div>
+              <div style="font-size: 14px;">${escapeHtml(comment.text)}</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">${formatRelativeTime(comment.createdAt)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const modal = document.createElement("div");
+      modal.className = "modal";
+      modal.style.display = "flex";
+      modal.innerHTML = `
+        <div class="modal-card" style="max-width: 500px; max-height: 80vh;">
+          <div class="modal-head">
+            <h3>Yorumlar (${post.comments.length})</h3>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">×</button>
+          </div>
+          <div style="overflow-y: auto; max-height: 60vh; padding: 0 20px;">
+            ${commentsHtml}
+          </div>
+        </div>
+      `;
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+      document.body.appendChild(modal);
+    }
+
+    function deletePost(postId) {
+      const post = state.posts.find((item) => item.id === postId);
+      if (!post) return;
+
+      if (post.username !== state.currentUser) {
+        showToast("Sadece kendi gönderini silebilirsin", "error");
+        return;
+      }
+
+      if (!confirm("Bu gönderiyi silmek istiyor musun?")) return;
+
+      state.posts = state.posts.filter((item) => item.id !== postId);
+      savePosts();
+      renderAll();
+      showToast("Gönderi silindi", "info");
+    }
+
+    function sharePost(postId) {
+      const post = state.posts.find((item) => item.id === postId);
+      if (!post) return;
+
+      const text = `${post.username}: ${post.caption} - ${window.location.origin}/p/${post.id}`;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: `${post.username} Instagram'da bir gönderi paylaştı`,
+          text: post.caption,
+          url: window.location.origin
+        });
+      } else {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("Gönderi panoya kopyalandı", "success"))
+          .catch(() => showToast("Kopyalama başarısız", "error"));
+      }
+    }
+
+    function showPostOptions(postId, event) {
+      event.stopPropagation();
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const menu = document.getElementById("contextMenu");
+      const isOwner = post.username === state.currentUser;
+      
+      menu.innerHTML = `
+        ${isOwner ? `
+          <div class="context-menu-item" onclick="editPost(${postId}); hideContextMenu()">
+            <i class="fa-regular fa-pen-to-square"></i> Düzenle
+          </div>
+          <div class="context-menu-item danger" onclick="deletePost(${postId}); hideContextMenu()">
+            <i class="fa-regular fa-trash-can"></i> Sil
+          </div>
+        ` : `
+          <div class="context-menu-item" onclick="reportPost(${postId}); hideContextMenu()">
+            <i class="fa-solid fa-circle-exclamation"></i> Şikayet Et
+          </div>
+          <div class="context-menu-item" onclick="copyLink(${postId}); hideContextMenu()">
+            <i class="fa-solid fa-link"></i> Bağlantıyı Kopyala
+          </div>
+        `}
+        <div class="context-menu-item" onclick="hideContextMenu()">
+          <i class="fa-solid fa-xmark"></i> İptal
+        </div>
+      `;
+      
+      menu.style.left = event.pageX + "px";
+      menu.style.top = event.pageY + "px";
+      menu.classList.remove("hidden");
+
+      document.addEventListener("click", hideContextMenu, { once: true });
+    }
+
+    function hideContextMenu() {
+      document.getElementById("contextMenu").classList.add("hidden");
+    }
+
+    function editPost(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const newCaption = prompt("Yeni açıklama:", post.caption);
+      if (newCaption !== null) {
+        post.caption = newCaption;
+        savePosts();
+        renderFeed();
+        showToast("Gönderi güncellendi", "success");
+      }
+    }
+
+    function reportPost(postId) {
+      showToast("Şikayetiniz alındı. İncelenecek.", "success");
+    }
+
+    function copyLink(postId) {
+      const link = `${window.location.origin}/p/${postId}`;
+      navigator.clipboard.writeText(link)
+        .then(() => showToast("Bağlantı kopyalandı", "success"));
+    }
+
+    function showLikes(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || !post.likes.length) return;
+
+      const likesList = post.likes.map(username => {
+        const user = state.users[username];
+        return `
+          <div class="search-item" onclick="openProfile('${username}'); this.closest('.modal').remove()">
+            <div class="avatar">${getAvatarLetter(username)}</div>
+            <div>
+              <div class="username">${escapeHtml(username)} ${user?.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue);"></i>' : ''}</div>
+              <div class="muted">${user?.fullName || ''}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const modal = document.createElement("div");
+      modal.className = "modal";
+      modal.style.display = "flex";
+      modal.innerHTML = `
+        <div class="modal-card" style="max-width: 400px;">
+          <div class="modal-head">
+            <h3>Beğenenler</h3>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">×</button>
+          </div>
+          <div class="search-results">${likesList}</div>
+        </div>
+      `;
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+      document.body.appendChild(modal);
+    }
+
+    // Follow/Unfollow
+    function toggleFollow(targetUsername) {
+      if (!state.currentUser || targetUsername === state.currentUser) return;
+
+      const me = state.users[state.currentUser];
+      const target = state.users[targetUsername];
+      if (!me || !target) return;
+
+      const following = new Set(me.following);
+      const followers = new Set(target.followers);
+
+      if (following.has(targetUsername)) {
+        following.delete(targetUsername);
+        followers.delete(state.currentUser);
+        showToast(`@${targetUsername} takipten çıkarıldı`, "info");
+      } else {
+        following.add(targetUsername);
+        followers.add(state.currentUser);
+        showToast(`@${targetUsername} takip ediliyor`, "success");
+        addNotification(targetUsername, "follow", state.currentUser);
+      }
+
+      me.following = [...following];
+      target.followers = [...followers];
+      saveUsers();
+      renderAll();
+
+      if (state.activeProfile === targetUsername) {
+        renderProfileModal();
+      }
+    }
+
+    function toggleTagFollow(tag) {
+      const user = state.users[state.currentUser];
+      if (!user.followingTags) user.followingTags = [];
+      
+      const index = user.followingTags.indexOf(tag);
+      if (index >= 0) {
+        user.followingTags.splice(index, 1);
+        showToast(`${tag} takipten çıkarıldı`, "info");
+      } else {
+        user.followingTags.push(tag);
+        showToast(`${tag} takip ediliyor`, "success");
+      }
+      saveUsers();
+      renderTags();
+    }
+'''
+
+with open('/mnt/agents/output/instagram_clone.html', 'a', encoding='utf-8') as f:
+    f.write(js_part3)
+
+print("JavaScript Part 3 eklendi (Post actions, Comments, Likes, Saves)")
+js_part4 = '''
+    // Search Functions
+    function openSearch() {
+      document.getElementById("searchModal").classList.remove("hidden");
+      document.getElementById("searchInput").value = "";
+      renderSearchHistory();
+      renderSearch();
+      document.getElementById("searchInput").focus();
+    }
+
+    function closeSearch() {
+      document.getElementById("searchModal").classList.add("hidden");
+    }
+
+    function renderSearchHistory() {
+      const root = document.getElementById("searchHistory");
+      if (!state.searchHistory.length) {
+        root.innerHTML = "";
+        return;
+      }
+
+      root.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 12px; color: var(--muted); font-weight: 600;">Son Aramalar</span>
+          <button onclick="clearSearchHistory()" style="background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer;">Temizle</button>
+        </div>
+        <div class="search-history">
+          ${state.searchHistory.map(term => `
+            <span class="history-chip" onclick="searchFromHistory('${term}')">
+              ${escapeHtml(term)}
+              <i class="fa-solid fa-xmark" onclick="event.stopPropagation(); removeFromHistory('${term}')"></i>
+            </span>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function searchFromHistory(term) {
+      document.getElementById("searchInput").value = term;
+      renderSearch();
+    }
+
+    function removeFromHistory(term) {
+      state.searchHistory = state.searchHistory.filter(t => t !== term);
+      saveSearchHistory();
+      renderSearchHistory();
+    }
+
+    function clearSearchHistory() {
+      state.searchHistory = [];
+      saveSearchHistory();
+      renderSearchHistory();
+    }
+
+    function renderSearch() {
+      const q = normalize(document.getElementById("searchInput").value);
+      const root = document.getElementById("searchResults");
+
+      if (!q) {
+        root.innerHTML = `<div class="empty">Kullanıcı adı veya hashtag aramaya başla</div>`;
+        return;
+      }
+
+      // Add to history
+      if (!state.searchHistory.includes(q)) {
+        state.searchHistory.unshift(q);
+        if (state.searchHistory.length > 10) state.searchHistory.pop();
+        saveSearchHistory();
+        renderSearchHistory();
+      }
+
+      const users = Object.keys(state.users).filter((username) => username.includes(q));
+      const tags = [...new Set(state.posts.flatMap((post) => extractTags(post.caption).map((tag) => tag.toLowerCase())))]
+        .filter((tag) => tag.includes(q.startsWith("#") ? q : `#${q}`));
+
+      const blocks = [];
+
+      if (users.length) {
+        blocks.push(`<div style="font-size: 12px; color: var(--muted); font-weight: 600; margin: 12px 0 8px;">KULLANICILAR</div>`);
+        users.forEach((username) => {
+          const user = state.users[username];
+          blocks.push(`
+            <div class="search-item" onclick="selectSearchUser('${username}')">
+              <div class="avatar">${escapeHtml(getAvatarLetter(username))}</div>
+              <div>
+                <div class="username">${escapeHtml(username)} ${user.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue);"></i>' : ''}</div>
+                <div class="muted">${user.fullName || ''} • ${user.followers.length} takipçi</div>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      if (tags.length) {
+        blocks.push(`<div style="font-size: 12px; color: var(--muted); font-weight: 600; margin: 16px 0 8px;">ETİKETLER</div>`);
+        tags.forEach((tag) => {
+          const count = state.posts.filter(p => extractTags(p.caption).includes(tag)).length;
+          blocks.push(`
+            <div class="search-item" onclick="selectSearchTag('${tag}')">
+              <div class="avatar" style="background: var(--soft); color: var(--text);">#</div>
+              <div>
+                <div class="username">${escapeHtml(tag)}</div>
+                <div class="muted">${count} gönderi</div>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      root.innerHTML = blocks.length ? blocks.join("") : `<div class="empty">Sonuç bulunamadı</div>`;
+    }
+
+    function selectSearchUser(username) {
+      closeSearch();
+      openProfile(username);
+    }
+
+    function selectSearchTag(tag) {
+      closeSearch();
+      openExplore(tag);
+    }
+
+    // Profile Functions
+    function openProfile(username) {
+      state.activeProfile = username;
+      document.getElementById("profileModal").classList.remove("hidden");
+      renderProfileModal();
+    }
+
+    function closeProfile() {
+      document.getElementById("profileModal").classList.add("hidden");
+      state.activeProfile = null;
+    }
+
+    function renderProfileModal() {
+      const username = state.activeProfile;
+      const user = state.users[username];
+      const root = document.getElementById("profileContent");
+      if (!user) {
+        root.innerHTML = `<div class="empty">Profil bulunamadı</div>`;
+        return;
+      }
+
+      const posts = getSortedPosts().filter((post) => post.username === username);
+      const isMe = username === state.currentUser;
+      const isFollowing = user.followers.includes(state.currentUser);
+      const hasRequested = user.followRequests?.includes(state.currentUser);
+
+      // Check if private and not following
+      if (user.isPrivate && !isMe && !isFollowing) {
+        root.innerHTML = `
+          <div class="profile-top">
+            <div class="avatar lg">${escapeHtml(getAvatarLetter(username))}</div>
+            <div style="flex: 1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <h2 style="font-size:24px; font-weight:400;">${escapeHtml(username)}</h2>
+                ${user.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue); font-size: 20px;"></i>' : ''}
+              </div>
+              <div class="profile-stats">
+                <span><strong>${posts.length}</strong> gönderi</span>
+                <span><strong>${user.followers.length}</strong> takipçi</span>
+                <span><strong>${user.following.length}</strong> takip</span>
+              </div>
+                  <div style="margin-top: 12px; padding: 20px; background: var(--soft); border-radius: 8px; text-align: center;">
+              <i class="fa-solid fa-lock" style="font-size: 32px; color: var(--muted); margin-bottom: 12px;"></i>
+              <p style="font-weight: 600; margin-bottom: 4px;">Bu hesap gizli</p>
+              <p style="font-size: 14px; color: var(--muted);">Fotoğraflarını ve videolarını görmek için takip et</p>
+              ${!isMe ? `
+                <button class="btn" style="margin-top: 12px;" onclick="toggleFollow('${username}')">
+                  ${hasRequested ? 'İstek Gönderildi' : 'Takip Et'}
+                </button>
+              ` : ''}
+            </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="profile-top">
+          <div class="avatar lg">${escapeHtml(getAvatarLetter(username))}</div>
+
+          <div style="flex: 1;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px;">
+              <h2 style="font-size:24px; font-weight:400;">${escapeHtml(username)}</h2>
+              ${user.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue); font-size: 20px;"></i>' : ''}
+              ${!isMe ? `
+                <button class="btn" onclick="toggleFollow('${username}')">
+                  ${isFollowing ? "Takiptesin" : "Takip Et"}
+                </button>
+                <button class="btn btn-secondary" onclick="openDMWithUser('${username}')">
+                  <i class="fa-regular fa-paper-plane"></i> Mesaj
+                </button>
+              ` : `
+                <button class="btn btn-secondary" onclick="openEditProfile()">
+                  <i class="fa-regular fa-pen-to-square"></i> Düzenle
+                </button>
+              `}
+            </div>
+
+            <div class="profile-stats">
+              <span><strong>${posts.length}</strong> gönderi</span>
+              <span style="cursor: pointer;" onclick="openFollowers('${username}')"><strong>${user.followers.length}</strong> takipçi</span>
+              <span style="cursor: pointer;" onclick="openFollowing('${username}')"><strong>${user.following.length}</strong> takip</span>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <div class="username">${escapeHtml(user.fullName || username)}</div>
+              <div style="font-size: 14px; margin-top: 4px; white-space: pre-wrap;">${escapeHtml(user.bio || "")}</div>
+              ${user.website ? `<div style="font-size: 14px; color: var(--blue); margin-top: 4px;"><i class="fa-solid fa-link"></i> <a href="https://${user.website}" target="_blank" style="color: var(--blue);">${escapeHtml(user.website)}</a></div>` : ""}
+              <div style="font-size: 12px; color: var(--muted); margin-top: 8px;">
+                <i class="fa-regular fa-calendar"></i> ${new Date(user.createdAt).toLocaleDateString("tr-TR", { month: "long", year: "numeric" })} tarihinde katıldı
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          ${posts.length
+            ? posts.map((post) => `
+                <div style="position: relative;">
+                  <img src="${escapeHtml(post.imageUrl)}" alt="" onclick="jumpToPost(${post.id})" loading="lazy" />
+                  <div style="position: absolute; top: 8px; right: 8px; color: white; background: rgba(0,0,0,0.5); padding: 4px 8px; border-radius: 4px; font-size: 12px; opacity: 0; transition: opacity 0.2s;">
+                    <i class="fa-solid fa-heart"></i> ${post.likes.length}
+                  </div>
+                </div>
+              `).join("")
+            : `<div class="empty" style="grid-column:1/-1; padding: 40px;">Henüz gönderi yok</div>`
+          }
+        </div>
+      `;
+
+      // Add hover effect for stats
+      setTimeout(() => {
+        document.querySelectorAll('.profile-grid > div').forEach(div => {
+          div.addEventListener('mouseenter', () => {
+            div.querySelector('div').style.opacity = '1';
+          });
+          div.addEventListener('mouseleave', () => {
+            div.querySelector('div').style.opacity = '0';
+          });
+        });
+      }, 100);
+    }
+
+    function openFollowers(username) {
+      const user = state.users[username];
+      if (!user || !user.followers.length) return;
+
+      const list = user.followers.map(f => {
+        const u = state.users[f];
+        return `
+          <div class="search-item" onclick="openProfile('${f}'); this.closest('.modal').remove()">
+            <div class="avatar">${getAvatarLetter(f)}</div>
+            <div style="flex: 1;">
+              <div class="username">${escapeHtml(f)} ${u?.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue);"></i>' : ''}</div>
+              <div class="muted">${u?.fullName || ''}</div>
+            </div>
+            ${f !== state.currentUser ? `
+              <button class="follow-link ${state.users[state.currentUser]?.following?.includes(f) ? 'following' : ''}" onclick="event.stopPropagation(); toggleFollow('${f}'); this.textContent = this.classList.contains('following') ? 'Takip Et' : 'Takiptesin'; this.classList.toggle('following');">
+                ${state.users[state.currentUser]?.following?.includes(f) ? 'Takiptesin' : 'Takip Et'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      const modal = document.createElement("div");
+      modal.className = "modal";
+      modal.style.display = "flex";
+      modal.innerHTML = `
+        <div class="modal-card" style="max-width: 400px; max-height: 80vh;">
+          <div class="modal-head">
+            <h3>Takipçiler</h3>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">×</button>
+          </div>
+          <div style="overflow-y: auto; max-height: 60vh; padding: 0 20px;">
+            ${list}
+          </div>
+        </div>
+      `;
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+      document.body.appendChild(modal);
+    }
+
+    function openFollowing(username) {
+      const user = state.users[username];
+      if (!user || !user.following.length) return;
+
+      const list = user.following.map(f => {
+        const u = state.users[f];
+        return `
+          <div class="search-item" onclick="openProfile('${f}'); this.closest('.modal').remove()">
+            <div class="avatar">${getAvatarLetter(f)}</div>
+            <div style="flex: 1;">
+              <div class="username">${escapeHtml(f)} ${u?.isVerified ? '<i class="fa-solid fa-circle-check" style="color: var(--blue);"></i>' : ''}</div>
+              <div class="muted">${u?.fullName || ''}</div>
+            </div>
+            ${f !== state.currentUser ? `
+              <button class="follow-link ${state.users[state.currentUser]?.following?.includes(f) ? 'following' : ''}" onclick="event.stopPropagation(); toggleFollow('${f}')">
+                ${state.users[state.currentUser]?.following?.includes(f) ? 'Takiptesin' : 'Takip Et'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      const modal = document.createElement("div");
+      modal.className = "modal";
+      modal.style.display = "flex";
+      modal.innerHTML = `
+        <div class="modal-card" style="max-width: 400px; max-height: 80vh;">
+          <div class="modal-head">
+            <h3>Takip Edilenler</h3>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">×</button>
+          </div>
+          <div style="overflow-y: auto; max-height: 60vh; padding: 0 20px;">
+            ${list}
+          </div>
+        </div>
+      `;
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+      document.body.appendChild(modal);
+    }
+'''
+
+with open('/mnt/agents/output/instagram_clone.html', 'a', encoding='utf-8') as f:
+    f.write(js_part4)
+
+print("JavaScript Part 4 eklendi (Search, Profile, Followers/Following)")
+js_part5 = '''
+    // DM Functions
+    function openDM() {
+      document.getElementById("dmModal").classList.remove("hidden");
+      renderDMList();
+      markDMsAsRead();
+    }
+
+    function closeDM() {
+      document.getElementById("dmModal").classList.add("hidden");
+      state.activeChat = null;
+    }
+
+    function openDMWithUser(username) {
+      closeProfile();
+      openDM();
+      openChat(username);
+    }
+
+    function renderDMList() {
+      const sidebar = document.getElementById("dmSidebar");
+      const conversations = Object.keys(state.messages).filter(key => key.includes(state.currentUser));
+      
+      if (!conversations.length) {
+        sidebar.innerHTML = `<div class="empty" style="padding: 20px;">Henüz mesaj yok</div>`;
+        return;
+      }
+
+      sidebar.innerHTML = conversations.map(key => {
+        const messages = state.messages[key];
+        const otherUser = key.replace(state.currentUser, "").replace("-", "");
+        const lastMessage = messages[messages.length - 1];
+        const unreadCount = messages.filter(m => m.sender !== state.currentUser && !m.read).length;
+        
+        return `
+          <div class="dm-user ${state.activeChat === otherUser ? 'active' : ''}" onclick="openChat('${otherUser}')">
+            <div class="avatar">${getAvatarLetter(otherUser)}</div>
+            <div class="dm-user-info">
+              <div class="dm-user-name">${escapeHtml(otherUser)}</div>
+              <div class="dm-user-preview">${lastMessage.sender === state.currentUser ? 'Sen: ' : ''}${escapeHtml(lastMessage.text.substring(0, 30))}${lastMessage.text.length > 30 ? '...' : ''}</div>
+            </div>
+            ${unreadCount ? `<div class="dm-unread"></div>` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openChat(username) {
+      state.activeChat = username;
+      renderDMList();
+      
+      const chatKey = [state.currentUser, username].sort().join("-");
+      const messages = state.messages[chatKey] || [];
+      
+      // Mark messages as read
+      messages.forEach(m => {
+        if (m.sender !== state.currentUser) m.read = true;
+      });
+      saveMessages();
+      updateBadges();
+
+      const chatContainer = document.getElementById("dmChat");
+      chatContainer.innerHTML = `
+        <div class="dm-chat-header">
+          <div class="avatar">${getAvatarLetter(username)}</div>
+          <div>
+            <div style="font-weight: 600;">${escapeHtml(username)}</div>
+            <div style="font-size: 12px; color: var(--muted);">${state.users[username]?.isPrivate ? 'Gizli Hesap' : 'Aktif'}</div>
+          </div>
+        </div>
+        <div class="dm-messages" id="dmMessages">
+          ${messages.length ? messages.map(m => `
+            <div class="dm-message ${m.sender === state.currentUser ? 'sent' : 'received'}">
+              ${escapeHtml(m.text)}
+              <div style="font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: ${m.sender === state.currentUser ? 'right' : 'left'};">
+                ${formatRelativeTime(m.timestamp)}
+                ${m.sender === state.currentUser ? `<i class="fa-solid fa-check${m.read ? 's' : ''}"></i>` : ''}
+              </div>
+            </div>
+          `).join("") : '<div style="text-align: center; color: var(--muted); margin-top: 40px;">Henüz mesaj yok</div>'}
+        </div>
+        <div class="dm-input-area">
+          <button class="icon-btn" onclick="openEmojiPicker('dm')" style="font-size: 20px;"><i class="fa-regular fa-face-smile"></i></button>
+          <input type="text" class="dm-input" id="dmInput" placeholder="Mesaj yaz..." onkeypress="if(event.key==='Enter') sendDM()" />
+          <button class="btn" onclick="sendDM()" style="padding: 8px 16px;"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      `;
+
+      // Scroll to bottom
+      setTimeout(() => {
+        const msgContainer = document.getElementById("dmMessages");
+        if (msgContainer) msgContainer.scrollTop = msgContainer.scrollHeight;
+      }, 100);
+    }
+
+    function sendDM() {
+      const input = document.getElementById("dmInput");
+      if (!input || !state.activeChat) return;
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatKey = [state.currentUser, state.activeChat].sort().join("-");
+      if (!state.messages[chatKey]) state.messages[chatKey] = [];
+
+      state.messages[chatKey].push({
+        id: Date.now(),
+        sender: state.currentUser,
+        text,
+        timestamp: new Date().toISOString(),
+        read: false
+      });
+
+      saveMessages();
+      input.value = "";
+      openChat(state.activeChat);
+
+      // Simulate reply after 2 seconds (demo purposes)
+      if (Math.random() > 0.5) {
+        setTimeout(() => {
+          state.messages[chatKey].push({
+            id: Date.now() + 1,
+            sender: state.activeChat,
+            text: "Teşekkürler! 👋",
+            timestamp: new Date().toISOString(),
+            read: false
+          });
+          saveMessages();
+          if (state.activeChat) {
+            openChat(state.activeChat);
+            updateBadges();
+          }
+        }, 2000);
+      }
+    }
+
+    function markDMsAsRead() {
+      Object.keys(state.messages).forEach(key => {
+        if (key.includes(state.currentUser)) {
+          state.messages[key].forEach(m => {
+            if (m.sender !== state.currentUser) m.read = true;
+          });
+        }
+      });
+      saveMessages();
+      updateBadges();
+    }
+
+    // Notifications
+    function openNotifications() {
+      document.getElementById("notificationsModal").classList.remove("hidden");
+      renderNotifications();
+      markNotificationsAsRead();
+    }
+
+    function closeNotifications() {
+      document.getElementById("notificationsModal").classList.add("hidden");
+    }
+
+    function addNotification(username, type, fromUser, postId = null, text = null) {
+      const notification = {
+        id: Date.now(),
+        username,
+        type,
+        fromUser,
+        postId,
+        text,
+        read: false,
+        timestamp: new Date().toISOString()
+      };
+      state.notifications.unshift(notification);
+      saveNotifications();
+      updateBadges();
+    }
+
+    function renderNotifications() {
+      const root = document.getElementById("notificationsList");
+      const userNotifications = state.notifications.filter(n => n.username === state.currentUser);
+
+      if (!userNotifications.length) {
+        root.innerHTML = `<div class="empty">Henüz bildirim yok</div>`;
+        return;
+      }
+
+      root.innerHTML = userNotifications.map(n => {
+        let icon, message;
+        switch(n.type) {
+          case "like":
+            icon = "fa-heart";
+            message = `<strong>@${n.fromUser}</strong> gönderini beğendi`;
+            break;
+          case "comment":
+            icon = "fa-comment";
+            message = `<strong>@${n.fromUser}</strong> yorum yaptı: "${escapeHtml(n.text || "")}"`;
+            break;
+          case "follow":
+            icon = "fa-user-plus";
+            message = `<strong>@${n.fromUser}</strong> seni takip etmeye başladı`;
+            break;
+          case "post":
+            icon = "fa-image";
+            message = `<strong>@${n.fromUser}</strong> yeni bir gönderi paylaştı`;
+            break;
+          default:
+            icon = "fa-bell";
+            message = "Yeni bildirim";
+        }
+
+        const post = n.postId ? state.posts.find(p => p.id === n.postId) : null;
+
+        return `
+          <div class="notification-item ${n.read ? '' : 'unread'}" onclick="handleNotificationClick(${n.id})">
+            <div class="avatar">${getAvatarLetter(n.fromUser)}</div>
+            <div class="notification-content">
+              <i class="fa-solid ${icon}" style="color: var(--danger); margin-right: 4px;"></i>
+              ${message}
+              <div class="notification-time">${formatRelativeTime(n.timestamp)}</div>
+            </div>
+            ${post ? `<img src="${post.imageUrl}" class="notification-post-thumb" />` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleNotificationClick(notificationId) {
+      const notification = state.notifications.find(n => n.id === notificationId);
+      if (!notification) return;
+
+      notification.read = true;
+      saveNotifications();
+      updateBadges();
+
+      closeNotifications();
+
+      if (notification.postId) {
+        jumpToPost(notification.postId);
+      } else if (notification.type === "follow") {
+        openProfile(notification.fromUser);
+      }
+    }
+
+    function markNotificationsAsRead() {
+      state.notifications.forEach(n => {
+        if (n.username === state.currentUser) n.read = true;
+      });
+      saveNotifications();
+      updateBadges();
+    }
+
+    function updateBadges() {
+      // DM Badge
+      let unreadDMs = 0;
+      Object.keys(state.messages).forEach(key => {
+        if (key.includes(state.currentUser)) {
+          unreadDMs += state.messages[key].filter(m => m.sender !== state.currentUser && !m.read).length;
+        }
+      });
+      
+      const dmBadge = document.getElementById("dmBadge");
+      if (unreadDMs > 0) {
+        dmBadge.textContent = unreadDMs > 9 ? "9+" : unreadDMs;
+        dmBadge.classList.remove("hidden");
+      } else {
+        dmBadge.classList.add("hidden");
+      }
+
+      // Notification Badge
+      const unreadNotifs = state.notifications.filter(n => n.username === state.currentUser && !n.read).length;
+      const notifBadge = document.getElementById("notifBadge");
+      if (unreadNotifs > 0) {
+        notifBadge.textContent = unreadNotifs > 9 ? "9+" : unreadNotifs;
+        notifBadge.classList.remove("hidden");
+      } else {
+        notifBadge.classList.add("hidden");
+      }
+    }
+
+    function startNotificationCheck() {
+      setInterval(updateBadges, 5000);
+    }
+
+    // Explore
+    function openExplore(tag = null) {
+      state.activeExploreTag = tag;
+      document.getElementById("exploreModal").classList.remove("hidden");
+      renderExplore();
+    }
+
+    function closeExplore() {
+      document.getElementById("exploreModal").classList.add("hidden");
+      state.activeExploreTag = null;
+    }
+
+    function renderExplore() {
+      const title = document.getElementById("exploreTitle");
+      const grid = document.getElementById("exploreGrid");
+
+      let items = getSortedPosts();
+
+      if (state.activeExploreTag) {
+        items = items.filter((post) => extractTags(post.caption).map((tag) => tag.toLowerCase()).includes(state.activeExploreTag.toLowerCase()));
+        title.textContent = `${state.activeExploreTag} etiketi`;
+      } else {
+        title.textContent = "Keşfet";
+        // Algorithm: Mix of popular and recent
+        items = items.sort((a, b) => (b.likes.length + b.comments.length) - (a.likes.length + a.comments.length));
+      }
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Bu görünümde gönderi yok</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((post) => `
+        <div style="position: relative; overflow: hidden; border-radius: 6px;">
+          <img src="${escapeHtml(post.imageUrl)}" alt="" onclick="jumpToPost(${post.id})" loading="lazy" />
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; gap: 16px; color: white; font-weight: 600;" 
+               onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+            <span><i class="fa-solid fa-heart"></i> ${post.likes.length}</span>
+            <span><i class="fa-solid fa-comment"></i> ${post.comments.length}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Reels
+    function openReels() {
+      document.getElementById("reelsModal").classList.remove("hidden");
+      renderReels();
+    }
+
+    function closeReels() {
+      document.getElementById("reelsModal").classList.add("hidden");
+    }
+
+    function renderReels() {
+      const grid = document.getElementById("reelsGrid");
+      const reels = state.posts.filter(p => p.imageUrl.includes("video") || Math.random() > 0.5).slice(0, 12);
+      
+      grid.innerHTML = reels.map(post => `
+        <div class="reel-item" onclick="jumpToPost(${post.id})">
+          <img src="${post.imageUrl}" style="filter: brightness(0.8);" />
+          <div class="reel-overlay">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <div class="avatar" style="width: 24px; height: 24px; font-size: 10px;">${getAvatarLetter(post.username)}</div>
+              <span style="font-size: 12px; font-weight: 600;">${post.username}</span>
+            </div>
+            <div style="font-size: 12px; opacity: 0.9;">
+              <i class="fa-solid fa-play"></i> ${Math.floor(Math.random() * 1000)}K views
+            </div>
+          </div>
+          <div style="position: absolute; top: 8px; right: 8px;">
+            <i class="fa-solid fa-clapperboard" style="color: white; font-size: 20px;"></i>
+          </div>
+        </div>
+      `).join("") || '<div class="empty">Henüz Reels yok</div>';
+    }
+
+    // Emoji Picker
+    function initEmojiPicker() {
+      const picker = document.getElementById("emojiPicker");
+      picker.innerHTML = EMOJIS.map(emoji => `
+        <button class="emoji-btn" onclick="selectEmoji('${emoji}')">${emoji}</button>
+      `).join("");
+    }
+
+    function openEmojiPicker(target) {
+      state.emojiTarget = target;
+      document.getElementById("emojiModal").classList.remove("hidden");
+    }
+
+    function closeEmojiPicker(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById("emojiModal").classList.add("hidden");
+      state.emojiTarget = null;
+    }
+
+    function selectEmoji(emoji) {
+      if (state.emojiTarget === 'caption') {
+        const input = document.getElementById("captionInput");
+        input.value += emoji;
+      } else if (state.emojiTarget === 'dm') {
+        const input = document.getElementById("dmInput");
+        if (input) input.value += emoji;
+      }
+      closeEmojiPicker();
+    }
+
+    // Edit Profile
+    function openEditProfile() {
+      const user = state.users[state.currentUser];
+      document.getElementById("editProfileForm").innerHTML = `
+        <div class="edit-profile-avatar">
+          <div class="avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto 12px;">${getAvatarLetter(state.currentUser)}</div>
+          <button class="btn btn-secondary" style="font-size: 12px;" onclick="changeAvatar()">Fotoğrafı Değiştir</button>
+        </div>
+        
+        <div class="form-group">
+          <label>Ad Soyad</label>
+          <input type="text" class="input" id="editFullName" value="${escapeHtml(user.fullName || '')}" />
+        </div>
+        
+        <div class="form-group">
+          <label>Kullanıcı Adı</label>
+          <input type="text" class="input" value="@${user.username}" disabled style="background: var(--soft);" />
+        </div>
+        
+        <div class="form-group">
+          <label>Biyografi</label>
+          <textarea class="textarea" id="editBio" rows="3">${escapeHtml(user.bio || '')}</textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Web Sitesi</label>
+          <input type="text" class="input" id="editWebsite" value="${escapeHtml(user.website || '')}" placeholder="www.orneksite.com" />
+        </div>
+        
+        <div class="form-group">
+          <label>E-posta</label>
+          <input type="email" class="input" id="editEmail" value="${escapeHtml(user.email || '')}" />
+        </div>
+        
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <button class="btn" style="flex: 1;" onclick="saveProfile()">Kaydet</button>
+          <button class="btn btn-secondary" style="flex: 1;" onclick="closeEditProfile()">İptal</button>
+        </div>
+      `;
+      document.getElementById("editProfileModal").classList.remove("hidden");
+    }
+
+    function closeEditProfile() {
+      document.getElementById("editProfileModal").classList.add("hidden");
+    }
+
+    function saveProfile() {
+      const user = state.users[state.currentUser];
+      user.fullName = document.getElementById("editFullName").value;
+      user.bio = document.getElementById("editBio").value;
+      user.website = document.getElementById("editWebsite").value;
+      user.email = document.getElementById("editEmail").value;
+      
+      saveUsers();
+      renderAll();
+      closeEditProfile();
+      showToast("Profil güncellendi", "success");
+    }
+
+    function changeAvatar() {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.onchange = async (e) => {
+        if (e.target.files[0]) {
+          const dataUrl = await fileToDataUrl(e.target.files[0]);
+          state.users[state.currentUser].avatar = dataUrl;
+          saveUsers();
+          renderAll();
+          showToast("Profil fotoğrafı güncellendi", "success");
+        }
+      };
+      input.click();
+    }
+
+    // Pull to Refresh
+    function initPullToRefresh() {
+      let startY = 0;
+      let isPulling = false;
+      
+      document.addEventListener('touchstart', (e) => {
+        if (window.scrollY === 0) {
+          startY = e.touches[0].pageY;
+          isPulling = true;
+        }
+      }, { passive: true });
+      
+      document.addEventListener('touchmove', (e) => {
+        if (!isPulling) return;
+        
+        const y = e.touches[0].pageY;
+        const diff = y - startY;
+        
+        if (diff > 60 && window.scrollY === 0) {
+          document.getElementById("pullRefresh").classList.add("visible");
+        }
+      }, { passive: true });
+      
+      document.addEventListener('touchend', () => {
+        if (isPulling && document.getElementById("pullRefresh").classList.contains("visible")) {
+          setTimeout(() => {
+            renderAll();
+            document.getElementById("pullRefresh").classList.remove("visible");
+            showToast("Yenilendi", "success");
+          }, 500);
+        }
+        isPulling = false;
+      });
+    }
+
+    // Navigation
+    function jumpToPost(postId) {
+      closeExplore();
+      closeProfile();
+      closeReels();
+      goHome();
+
+      setTimeout(() => {
+        const postEl = document.getElementById(`post-${postId}`);
+        if (!postEl) return;
+
+        postEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        postEl.style.boxShadow = "0 0 0 2px rgba(0,149,246,.35)";
+        setTimeout(() => {
+          postEl.style.boxShadow = "";
+        }, 2000);
+      }, 100);
+    }
+
+    function goHome() {
+      state.feedMode = "all";
+      renderFeedTabs();
+      renderFeed();
+      closeAllModals();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeAllModals() {
+      closeSearch();
+      closeProfile();
+      closeExplore();
+      closeDM();
+      closeNotifications();
+      closeReels();
+      closeEditProfile();
+      closeStory();
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+      }
+      
+      // / to search
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        openSearch();
+      }
+      
+      // n for new post
+      if (e.key === 'n' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById("captionInput").focus();
+      }
+    });
+
+    // Close modals on outside click
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

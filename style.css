@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #262626;
+      --muted: #8e8e8e;
+      --line: #dbdbdb;
+      --soft: #efefef;
+      --blue: #0095f6;
+      --blue-dark: #1877f2;
+      --danger: #ed4956;
+      --story: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --shadow: 0 0 0 1px rgba(0,0,0,0.02);
+      --green: #00d26a;
+      --notification: #ff3040;
+    }
+
+    body.dark {
+      --bg: #000000;
+      --card: #111111;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --line: #2a2a2a;
+      --soft: #1c1c1c;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 60px;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      border: none;
+      outline: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 975px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 975px;
+      height: 54px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: "Grand Hotel", cursive;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-actions button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--notification);
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+      z-index: 100;
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .mobile-nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      padding: 8px 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Session Pill */
+    .session-pill {
+      position: fixed;
+      right: 18px;
+      top: 68px;
+      z-index: 60;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: #777;
+      border: 1px solid rgba(219,219,219,0.92);
+      font-size: 11px;
+      backdrop-filter: blur(10px);
+    }
+
+    body.dark .session-pill {
+      background: rgba(17,17,17,0.95);
+      border-color: #2a2a2a;
+      color: #b0b0b0;
+    }
+
+    /* Stories */
+    .stories {
+      margin: 24px 0;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      scrollbar-width: none;
+    }
+
+    .stories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story {
+      min-width: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .story:active {
+      transform: scale(0.95);
+    }
+
+    .story.add-story .story-ring {
+      background: var(--soft);
+      border: 2px dashed var(--muted);
+    }
+
+    .story-ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--story);
+      display: grid;
+      place-items: center;
+    }
+
+    .story-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--card);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .story-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-name {
+      max-width: 72px;
+      font-size: 12px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Composer */
+    .composer {
+      padding: 16px;
+    }
+
+    .composer-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--story);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar.lg {
+      width: 56px;
+      height: 56px;
+      font-size: 20px;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .username {
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .composer-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: #fafafa;
+      color: #262626;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    body.dark .input, body.dark .textarea {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .composer-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .btn {
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 4px;
+    }
+
+    .tab {
+      border: none;
+      background: none;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 12px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tab.active {
+      color: var(--text);
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--text);
+    }
+
+    .feed-status {
+      padding: 12px 4px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Posts */
+    .post {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .post-head {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-more {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .post-image-container {
+      position: relative;
+      width: 100%;
+      background: var(--soft);
+    }
+
+    .post-image {
+      width: 100%;
+      display: block;
+      max-height: 720px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .double-tap-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 100px;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .double-tap-heart.animate {
+      animation: heartPop 0.8s ease;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+
+    .post-actions {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .post-actions-left {
+      display: flex;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 23px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .icon-btn.liked {
+      color: var(--danger);
+    }
+
+    .icon-btn.saved {
+      color: var(--text);
+    }
+
+    .post-body {
+      padding: 0 16px 14px;
+    }
+
+    .post-likes {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .post-caption {
+      font-size: 14px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .post-time {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hashtag {
+      color: #00376b;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    body.dark .hashtag {
+      color: #7fc8ff;
+    }
+
+    /* Comments */
+    .comments {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment {
+      font-size: 14px;
+      word-break: break-word;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .comment-content {
+      flex: 1;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .comment-like {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .comment-like.liked {
+      color: var(--danger);
+    }
+
+    .comment-delete {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .comment:hover .comment-delete {
+      opacity: 1;
+    }
+
+    .view-all-comments {
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-top: 1px solid var(--soft);
+      padding-top: 12px;
+    }
+
+    .comment-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .comment-send {
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .comment-send:disabled {
+      opacity: 0.5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .sidebar-title {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-title a {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .account-card {
+      padding: 16px;
+    }
+
+    .account-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .account-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .account-bio {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .account-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .account-stat {
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .account-stat:hover {
+      background: var(--soft);
+    }
+
+    .account-stat strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .account-stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tag-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      border: none;
+      background: var(--soft);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      background: var(--line);
+    }
+
+    .tag.following {
+      background: var(--blue);
+      color: white;
+    }
+
+    .suggestion-list {
+      display: grid;
+      gap: 4px;
+      padding: 8px 0;
+    }
+
+    .suggestion {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .suggestion-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .follow-link {
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .follow-link.following {
+      color: var(--text);
+    }
+
+    .empty {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-card {
+      width: min(100%, 720px);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: var(--soft);
+    }
+
+    .search-box {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-results, .profile-grid, .explore-grid {
+      padding: 12px 20px 20px;
+    }
+
+    .search-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      cursor: pointer;
+      border-bottom: 1px solid var(--soft);
+      transition: background 0.2s;
+    }
+
+    .search-item:hover {
+      background: var(--soft);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .search-history {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .history-chip {
+      background: var(--soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-chip i {
+      font-size: 10px;
+    }
+
+    /* Profile Modal */
+    .profile-top {
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 18px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .profile-grid, .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 6px;
+    }
+
+    .profile-grid img, .explore-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      cursor: pointer;
+      background: var(--soft);
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .profile-grid img:hover, .explore-grid img:hover {
+      opacity: 0.9;
+    }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 350px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 40px 40px 24px;
+      text-align: center;
+    }
+
+    .login-logo {
+      font-family: "Grand Hotel", cursive;
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .login-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 11px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .login-submit {
+      margin-top: 4px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-links {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .login-links button {
+      background: none;
+      border: none;
+      color: var(--blue);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .divider span {
+      padding: 0 16px;
+    }
+
+    .demo-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--soft);
+      text-align: left;
+    }
+
+    .demo-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .demo-users {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-user {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .demo-user:hover {
+      background: var(--soft);
+    }
+
+    .forgot-password {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    /* DM System */
+    .dm-container {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: 600px;
+    }
+
+    .dm-sidebar {
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+    }
+
+    .dm-user {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--soft);
+      transition: background 0.2s;
+    }
+
+    .dm-user:hover, .dm-user.active {
+      background: var(--soft);
+    }
+
+    .dm-user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dm-user-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .dm-user-preview {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dm-unread {
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .dm-chat {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .dm-chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dm-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dm-message {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .dm-message.sent {
+      align-self: flex-end;
+      background: var(--blue);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .dm-message.received {
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .dm-input-area {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .dm-input {
+      flex: 1;
+      background: var(--soft);
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Notifications */
+    .notification-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--soft);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .notification-item:hover {
+      background: var(--soft);
+    }
+
+    .notification-item.unread {
+      background: rgba(0,149,246,0.05);
+    }
+
+    .notification-content {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .notification-post-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* Story Viewer */
+    .story-viewer {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-progress {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+    }
+
+    .story-progress-bar {
+      height: 100%;
+      background: white;
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+
+    .story-close {
+      position: absolute;
+      top: 40px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .story-content {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .story-info {
+      position: absolute;
+      top: 60px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .story-info .avatar {
+      border: 2px solid white;
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--soft) 25%, var(--line) 50%, var(--soft) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    .skeleton-text {
+      height: 12px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-image {
+      width: 100%;
+      height: 400px;
+    }
+
+    /* Context Menu */
+    .context-menu {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 150;
+      min-width: 200px;
+      overflow: hidden;
+    }
+
+    .context-menu-item {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .context-menu-item:hover {
+      background: var(--soft);
+    }
+
+    .context-menu-item.danger {
+      color: var(--danger);
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      animation: toastSlide 0.3s ease;
+      pointer-events: auto;
+    }
+
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pull to refresh */
+    .pull-refresh {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .pull-refresh.visible {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .dm-container {
+        grid-template-columns: 1fr;
+      }
+
+      .dm-sidebar {
+        display: none;
+      }
+
+      .dm-sidebar.active {
+        display: block;
+        position: fixed;
+        left: 0;
+        top: 54px;
+        bottom: 60px;
+        width: 100%;
+        background: var(--card);
+        z-index: 50;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 70px;
+      }
+
+      .container {
+        padding: 0 10px 30px;
+      }
+
+      .header-inner {
+        padding: 0 10px;
+      }
+
+      .header-actions {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      .stories {
+        margin: 12px 0;
+        padding: 12px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .profile-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .account-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .session-pill {
+        right: 10px;
+        top: 62px;
+      }
+
+      .modal-card {
+        border-radius: 0;
+        max-height: 100vh;
+      }
+
+      .composer {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .post {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Emoji Picker */
+    .emoji-picker {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      padding: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .emoji-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .emoji-btn:hover {
+      background: var(--soft);
+    }
+
+    /* Edit Profile */
+    .edit-profile-form {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .edit-profile-avatar {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .edit-profile-avatar .avatar {
+      margin: 0 auto 12px;
+      width: 80px;
+      height: 80px;
+      font-size: 32px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Reels */
+    .reels-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 4px;
+    }
+
+    .reel-item {
+      aspect-ratio: 9/16;
+      background: var(--soft);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .reel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 12px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+    }
+
+    /* Live Badge */
+    .live-badge {
+      background: var(--danger);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Session Pill -->
+  <div id="sessionPill" class="session-pill hidden"></div>
+
+  <!-- Main App -->
+  <div id="appRoot" class="hidden">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo" onclick="goHome()">Instagram</a>
+
+        <div class="header-actions">
+          <button title="Ana Sayfa" onclick="goHome()"><i class="fa-solid fa-house"></i></button>
+          <button title="DM" onclick="openDM()">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span id="dmBadge" class="notification-badge hidden">0</span>
+          </button>
+          <button title="Keşfet" onclick="openExplore()"><i class="fa-regular fa-compass"></i></button>
+          <button title="Bildirimler" onclick="openNotifications()">
+            <i class="fa-regular fa-heart"></i>
+            <span id="notifBadge" class="notification-badge hidden">0</span>
+          </button>
+          <button title="Profil" onclick="openProfile(state.currentUser)"><i class="fa-regular fa-user"></i></button>
+          <button title="Tema" onclick="toggleTheme()"><i class="fa-regular fa-moon" id="themeIcon"></i></button>
+          <button title="Çıkış" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-inner">
+        <button onclick="goHome()"><i class="fa-solid fa-house"></i></button>
+        <button onclick="openSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button onclick="createPost()"><i class="fa-regular fa-square-plus" style="font-size: 28px;"></i></button>
+        <button onclick="openReels()"><i class="fa-solid fa-clapperboard"></i></button>
+        <button onclick="openProfile(state.currentUser)">
+          <div class="avatar" style="width: 28px; height: 28px; font-size: 12px;" id="mobileAvatar">I</div>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Stories -->
+      <section id="stories" class="stories"></section>
+
+      <main class="layout">
+        <!-- Feed -->
+        <section class="feed">
+          <!-- Composer -->
+          <div class="card composer">
+            <div class="composer-head">
+              <div id="composerAvatar" class="avatar">I</div>
+              <div>
+                <div id="composerName" class="username">Gönderi oluştur</div>
+                <div class="muted">Fotoğraf ve açıklama paylaş</div>
+              </div>
+            </div>
+
+            <div class="composer-grid">
+              <textarea id="captionInput" class="textarea" placeholder="Bir açıklama yaz..."></textarea>
+              <input id="imageUrlInput" class="input" type="url" placeholder="Fotoğraf bağlantısı ekle: https://..." />
+              <div class="composer-actions">
+                <div class="composer-meta">
+                  <input id="imageFileInput" type="file" accept="image/*,video/*" style="display: none;" onchange="handleFileSelect(event)" />
+                  <button class="btn btn-secondary" onclick="document.getElementById('imageFileInput').click()">
+                    <i class="fa-regular fa-image"></i> Fotoğraf/Video
+                  </button>
+                  <button class="btn btn-secondary" onclick="openEmojiPicker('caption')">
+                    <i class="fa-regular fa-face-smile"></i> Emoji
+                  </button>
+                </div>
+                <button class="btn" onclick="createPost()">Paylaş</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="tabs">
+            <button id="tab-all" class="tab active" onclick="setFeedMode('all')">Senin İçin</button>
+            <button id="tab-following" class="tab" onclick="setFeedMode('following')">Takip</button>
+            <button id="tab-mine" class="tab" onclick="setFeedMode('mine')">Profil</button>
+          </div>
+
+          <div id="feedStatus" class="feed-status">Gönderiler hazırlanıyor...</div>
+          <div id="pullRefresh" class="pull-refresh"><i class="fa-solid fa-rotate"></i> Yenilemek için çek</div>
+          <div id="feedList"></div>
+          <div id="feedLoader" class="hidden" style="text-align: center; padding: 20px;">
+            <div class="skeleton skeleton-text" style="width: 100%; height: 200px;"></div>
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div>
+            <div class="sidebar-title">Senin Hesabın</div>
+            <div id="accountCard" class="card account-card"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-title">Popüler Etiketler</div>
+            <div id="tagList" class="tag-wrap"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-title">
+              Senin İçin Öneriler
+              <a href="#" onclick="openExplore()">Tümünü Gör</a>
+            </div>
+            <div class="card">
+              <div id="suggestionList" class="suggestion-list"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">Instagram</div>
+
+      <div id="loginView">
+        <div class="login-form">
+          <input id="loginUsername" class="login-input" type="text" placeholder="Kullanıcı adı" />
+          <input id="loginPassword" class="login-input" type="password" placeholder="Şifre" />
+          <button class="login-submit" onclick="login()">Giriş Yap</button>
+        </div>
+
+        <div class="forgot-password">
+          <button onclick="showForgotPassword()" style="background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer;">Şifreni mi unuttun?</button>
+        </div>
+
+        <div class="divider"><span>VEYA</span></div>
+
+        <div class="login-links">
+          <button onclick="showRegister()">Hesap Oluştur</button>
+        </div>
+
+        <div class="demo-box">
+          <p>Demo hesaplarla giriş yapabilirsin. Şifre: <strong>demo123</strong></p>
+          <div id="demoUsers" class="demo-users"></div>
+        </div>
+      </div>
+
+      <div id="registerView" class="hidden">
+        <div class="login-form">
+          <input id="registerUsername" class="login-input" type="text" placeholder="Kullanıcı adı" />
+          <input id="registerEmail" class="login-input" type="email" placeholder="E-posta" />
+          <input id="registerFullName" class="login-input" type="text" placeholder="Ad Soyad" />
+          <input id="registerPassword" class="login-input" type="password" placeholder="Şifre" />
+          <input id="registerPassword2" class="login-input" type="password" placeholder="Şifreyi Onayla" />
+          <button class="login-submit" onclick="register()">Hesap Oluştur</button>
+        </div>
+
+        <div class="login-links">
+          <button onclick="showLogin()">Giriş Yap</button>
+        </div>
+      </div>
+
+      <div id="forgotPasswordView" class="hidden">
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; margin-bottom: 8px;">Şifre Sıfırlama</h3>
+          <p style="font-size: 13px; color: var(--muted);">E-posta adresini gir, şifre sıfırlama bağlantısı gönderelim.</p>
+        </div>
+        <div class="login-form">
+          <input id="resetEmail" class="login-input" type="email" placeholder="E-posta adresi" />
+          <button class="login-submit" onclick="sendResetLink()">Bağlantı Gönder</button>
+        </div>
+        <div class="login-links">
+          <button onclick="showLogin()">Girişe Dön</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Arama</h3>
+        <button class="close-btn" onclick="closeSearch()">×</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" class="input" type="text" placeholder="Kullanıcı adı veya hashtag ara..." oninput="renderSearch()" />
+        <div id="searchHistory" class="search-history"></div>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Profil</h3>
+        <button class="close-btn" onclick="closeProfile()">×</button>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- Explore Modal -->
+  <div id="exploreModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="exploreTitle">Keşfet</h3>
+        <button class="close-btn" onclick="closeExplore()">×</button>
+      </div>
+      <div id="exploreGrid" class="explore-grid"></div>
+    </div>
+  </div>
+
+  <!-- DM Modal -->
+  <div id="dmModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 900px;">
+      <div class="modal-head">
+        <h3>Mesajlar</h3>
+        <button class="close-btn" onclick="closeDM()">×</button>
+      </div>
+      <div class="dm-container">
+        <div class="dm-sidebar" id="dmSidebar"></div>
+        <div class="dm-chat" id="dmChat">
+          <div style="flex: 1; display: flex; align-items: center; justify-content: center; color: var(--muted);">
+            <div style="text-align: center;">
+              <i class="fa-regular fa-paper-plane" style="font-size: 48px; margin-bottom: 16px;"></i>
+              <p>Mesajlarınız</p>
+              <p style="font-size: 12px; margin-top: 8px;">Bir konuşma seçin veya yeni başlatın</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notificationsModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-head">
+        <h3>Bildirimler</h3>
+        <button class="close-btn" onclick="closeNotifications()">×</button>
+      </div>
+      <div id="notificationsList" style="max-height: 600px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Reels Modal -->
+  <div id="reelsModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-head">
+        <h3>Reels</h3>
+        <button class="close-btn" onclick="closeReels()">×</button>
+      </div>
+      <div id="reelsGrid" class="reels-container"></div>
+    </div>
+  </div>
+
+  <!-- Story Viewer -->
+  <div id="storyViewer" class="story-viewer hidden">
+    <button class="story-close" onclick="closeStory()">×</button>
+    <div class="story-progress">
+      <div class="story-progress-bar" id="storyProgress" style="width: 0%"></div>
+    </div>
+    <div class="story-info" id="storyInfo"></div>
+    <img id="storyImage" class="story-content" src="" alt="Story" />
+  </div>
+
+  <!-- Emoji Picker Modal -->
+  <div id="emojiModal" class="modal hidden" onclick="closeEmojiPicker(event)">
+    <div class="modal-card" style="max-width: 400px;" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Emoji Ekle</h3>
+        <button class="close-btn" onclick="closeEmojiPicker()">×</button>
+      </div>
+      <div class="emoji-picker" id="emojiPicker"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal hidden">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-head">
+        <h3>Profili Düzenle</h3>
+        <button class="close-btn" onclick="closeEditProfile()">×</button>
+      </div>
+      <div class="edit-profile-form" id="editProfileForm"></div>
+    </div>
+  </div>
+
+  <!-- Post Options Context Menu -->
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+  <script>
+'''
+
+# İlk kısmı kaydet
+with open('/mnt/agents/output/instagram_clone.html', 'w', encoding='utf-8') as f:
+    f.write(enhanced_html)
+
+print("HTML başlık ve CSS kısmı yazıldı. Devam ediyorum...")
+print(f"Dosya boyutu: {len(enhanced_html)} karakter")
